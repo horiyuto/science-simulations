@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "title": "動かして学ぶ理系 学習マップ（初版）",
+  "description": "大学の主要分野と大学以上の発展テーマについて、動かして確かめる教材案を並べた一覧。全単元の網羅ではない。小中高の項目と体験版は2026年11月に削除した。前提はこのマップ内の関係だけを示し、小中高の基礎知識が不要という意味ではない。",
+  "recorded_on_utc": "2026-10-28",
+  "editorial_notice": "name・area・purpose・simulation_idea・prerequisites はこのプロジェクトが独自にまとめた学習テーマと提案であり、公式の単元名・領域名・履修順ではない。official_unit_name は出典本文で照合できた場合だけ記入する（初版は全件未照合のため null）。",
+  "stages": [
+    {
+      "id": "university",
+      "name": "大学"
+    },
+    {
+      "id": "advanced",
+      "name": "発展テーマ（大学以上）"
+    }
+  ],
+  "fields": [
+    {
+      "id": "math",
+      "name": "数学"
+    },
+    {
+      "id": "physics",
+      "name": "物理"
+    },
+    {
+      "id": "chemistry",
+      "name": "化学"
+    },
+    {
+      "id": "biology",
+      "name": "生物・生命科学"
+    },
+    {
+      "id": "earth_space",
+      "name": "地学・地球宇宙"
+    },
+    {
+      "id": "information",
+      "name": "情報"
+    },
+    {
+      "id": "engineering",
+      "name": "技術・工学"
+    }
+  ],
+  "name_kinds": {
+    "editorial_theme": "独自にまとめた学習テーマ",
+    "official_unit": "出典本文で照合した公式の単元名"
+  },
+  "source_statuses": {
+    "official_read": "公式資料の本文で該当箇所を読んで照合した（初版では該当なし）。",
+    "official_linked_not_read": "公式資料へのリンクはあるが本文は未読。学年・領域名・該当箇所は未照合。",
+    "supplied_description": "取りまとめ側が確認した特定大学の科目説明の要約に該当する概念がある。全国共通の課程ではない。",
+    "index_only": "特定大学の学科一覧へのリンクだけ確認済み。科目説明は未読。",
+    "no_source": "根拠となる出典を未確認（未調査）。"
+  },
+  "lesson_statuses": {
+    "implemented": "実装済み（教材ページとテストあり）",
+    "planned": "準備中（教材ページなし）"
+  },
+  "institution_levels": {
+    "undergraduate": "学部",
+    "graduate": "大学院",
+    "unverified": "学部/大学院の区分は未確認"
+  },
+  "units": [
+    {
+      "id": "u-math-calculus",
+      "name": "一変数の微分積分",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "微分積分",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "極限・連続・変化率・定積分・級数を通して関数の変化を捉える。",
+      "prerequisites": [],
+      "simulation_idea": "関数を選び、接線・定積分・級数の部分和が近づく様子を見る。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.01 Calculus",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-multivariable-vector",
+      "name": "多変数微積分とベクトル解析",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "微分積分・ベクトル解析",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "勾配・線積分・面積分・発散・回転と積分定理を捉える。",
+      "prerequisites": [
+        "u-math-calculus"
+      ],
+      "simulation_idea": "ベクトル場を選び、小さな面を通る流束と発散の関係を見る。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.02 Calculus / 18.022 Calculus",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-linear-algebra",
+      "name": "線形代数",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "線形代数",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "連立方程式・ベクトル空間・行列式・固有値・特異値分解を捉える。",
+      "prerequisites": [],
+      "simulation_idea": "2×2行列の成分を変え、平面の変形と固有ベクトルの向きを見る。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.06 Linear Algebra",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        },
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.C06 Linear Algebra and Optimization",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-differential-equations",
+      "name": "微分方程式",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "微分方程式",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "常微分方程式の解の振る舞い（振動・減衰・共振）と相図を捉える。",
+      "prerequisites": [
+        "u-math-calculus",
+        "u-math-linear-algebra"
+      ],
+      "simulation_idea": "減衰係数と外力の振動数を変え、解の時間変化と相図を見る。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.03 Differential Equations",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-complex",
+      "name": "複素関数",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "複素解析",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "複素関数・複素積分・留数を捉える。",
+      "prerequisites": [
+        "u-math-calculus"
+      ],
+      "simulation_idea": "複素関数による格子の写り方を見る。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.04 Complex Variables with Applications",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-probability-statistics",
+      "name": "確率・統計",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "確率統計",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "確率変数・分布・ベイズ推論・統計的推測・回帰を捉える。",
+      "prerequisites": [
+        "u-math-calculus"
+      ],
+      "simulation_idea": "事前分布とデータを変え、事後分布の変化を見る。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.05 Introduction to Probability and Statistics",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-numerical",
+      "name": "数値計算",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "数値計算・計算科学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "差分法・有限要素法の精度と安定性を捉える。",
+      "prerequisites": [
+        "u-math-differential-equations",
+        "u-math-linear-algebra"
+      ],
+      "simulation_idea": "刻み幅を変え、数値解と厳密解の誤差・不安定化を比べる。",
+      "sources": [
+        {
+          "source_id": "mit-mathematics",
+          "locator": "18.085 / 18.086 Computational Science and Engineering",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-math-discrete",
+      "name": "離散数学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "math",
+      "subject": "数学",
+      "area": "離散数学",
+      "grade_note": null,
+      "institution": {
+        "name": "未選定",
+        "level": "unverified",
+        "level_note": "根拠となる大学の公開資料を未確認。国内大学との比較も未実施。"
+      },
+      "purpose": "集合・論理・グラフ・数え上げなど離散的な構造を捉える。",
+      "prerequisites": [],
+      "simulation_idea": "グラフの頂点と辺を編集し、経路や連結性の変化を見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-phys-mechanics",
+      "name": "力学（ニュートン力学から解析力学へ）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "physics",
+      "subject": "物理学",
+      "area": "力学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "undergraduate",
+        "level_note": "取りまとめ側の確認範囲が Undergraduate Subjects の冒頭部分。"
+      },
+      "purpose": "運動・運動量・エネルギー・回転・振動から、ラグランジュ/ハミルトン力学へ進む。",
+      "prerequisites": [
+        "u-math-calculus"
+      ],
+      "simulation_idea": "振り子の初期条件を変え、軌道と相空間の図を対応させる。",
+      "sources": [
+        {
+          "source_id": "mit-physics",
+          "locator": "8.01 Physics I",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        },
+        {
+          "source_id": "mit-physics",
+          "locator": "8.09 Classical Mechanics III",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-phys-electromagnetism",
+      "name": "電磁気学（マクスウェル方程式へ）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "physics",
+      "subject": "物理学",
+      "area": "電磁気学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "undergraduate",
+        "level_note": "取りまとめ側の確認範囲が Undergraduate Subjects の冒頭部分。"
+      },
+      "purpose": "電荷・電場・電位・電流と磁場・電磁誘導から、マクスウェル方程式の微分形と積分形へ進む。",
+      "prerequisites": [
+        "u-math-multivariable-vector"
+      ],
+      "simulation_idea": "閉曲面の形を変えても内部電荷が同じなら流束が変わらないことを確かめる。",
+      "sources": [
+        {
+          "source_id": "mit-physics",
+          "locator": "8.02 Physics II",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        },
+        {
+          "source_id": "mit-physics",
+          "locator": "8.022 Physics II",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-phys-waves",
+      "name": "波動",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "physics",
+      "subject": "物理学",
+      "area": "波動",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "undergraduate",
+        "level_note": "取りまとめ側の確認範囲が Undergraduate Subjects の冒頭部分。"
+      },
+      "purpose": "重ね合わせ・共振・反射と屈折・位相速度と群速度・干渉と回折を捉える。",
+      "prerequisites": [
+        "u-math-differential-equations"
+      ],
+      "simulation_idea": "波束の成分を変え、位相速度と群速度の違いを見る。",
+      "sources": [
+        {
+          "source_id": "mit-physics",
+          "locator": "8.03 Physics III",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-phys-thermal-statistical",
+      "name": "熱・統計物理",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "physics",
+      "subject": "物理学",
+      "area": "熱・統計力学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "undergraduate",
+        "level_note": "取りまとめ側の確認範囲が Undergraduate Subjects の冒頭部分。"
+      },
+      "purpose": "確率と統計力学から熱平衡と熱力学の法則を捉える。",
+      "prerequisites": [
+        "u-math-probability-statistics"
+      ],
+      "simulation_idea": "粒子数とエネルギーを変え、状態の数と分布の偏りを見る。",
+      "sources": [
+        {
+          "source_id": "mit-physics",
+          "locator": "8.044 Statistical Physics I",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-phys-quantum",
+      "name": "量子力学入門",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "physics",
+      "subject": "物理学",
+      "area": "量子力学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "undergraduate",
+        "level_note": "取りまとめ側の確認範囲が Undergraduate Subjects の冒頭部分。"
+      },
+      "purpose": "波動関数・確率振幅・不確定性・一次元ポテンシャルを捉える。",
+      "prerequisites": [
+        "u-phys-waves",
+        "u-math-linear-algebra"
+      ],
+      "simulation_idea": "井戸型ポテンシャルの幅を変え、エネルギー準位と波動関数の形を見る。",
+      "sources": [
+        {
+          "source_id": "mit-physics",
+          "locator": "8.04 Quantum Physics I",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-phys-relativity",
+      "name": "特殊相対性理論",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "physics",
+      "subject": "物理学",
+      "area": "相対論",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "undergraduate",
+        "level_note": "取りまとめ側の確認範囲が Undergraduate Subjects の冒頭部分。"
+      },
+      "purpose": "同時性・ローレンツ変換・時空図を捉える。",
+      "prerequisites": [
+        "u-phys-mechanics"
+      ],
+      "simulation_idea": "観測者の速さを変え、時空図の座標軸の傾きと同時性の変化を見る。",
+      "sources": [
+        {
+          "source_id": "mit-physics",
+          "locator": "8.033 Relativity",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-chem-general",
+      "name": "基礎化学（化学の原理）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "chemistry",
+      "subject": "化学",
+      "area": "基礎化学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "電子構造・熱力学・酸塩基と酸化還元の平衡・反応速度・触媒を捉える。",
+      "prerequisites": [],
+      "simulation_idea": "反応の条件を変え、平衡の位置と反応速度の違いを分けて見る。",
+      "sources": [
+        {
+          "source_id": "mit-chemistry",
+          "locator": "5.111 / 5.112 Principles of Chemical Science",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-chem-physical",
+      "name": "物理化学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "chemistry",
+      "subject": "化学",
+      "area": "物理化学",
+      "grade_note": null,
+      "institution": {
+        "name": "未選定",
+        "level": "unverified",
+        "level_note": "根拠となる大学の公開資料を未確認。国内大学との比較も未実施。"
+      },
+      "purpose": "熱力学・反応速度論・量子化学で化学現象を定量的に捉える。",
+      "prerequisites": [
+        "u-chem-general",
+        "u-phys-thermal-statistical"
+      ],
+      "simulation_idea": "温度を変え、反応速度定数の変化をアレニウスプロットで見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-chem-inorganic",
+      "name": "無機化学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "chemistry",
+      "subject": "化学",
+      "area": "無機化学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "化学結合・分子構造・代表的な元素の化学を捉える。",
+      "prerequisites": [
+        "u-chem-general"
+      ],
+      "simulation_idea": "分子の電子対の数を変え、立体構造の違いを見る。",
+      "sources": [
+        {
+          "source_id": "mit-chemistry",
+          "locator": "5.03 Principles of Inorganic Chemistry I",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-chem-organic",
+      "name": "有機化学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "chemistry",
+      "subject": "化学",
+      "area": "有機化学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学部・大学院の区分は確認した範囲に明記がなく未確認。"
+      },
+      "purpose": "有機分子の構造と反応性、反応機構を捉える。",
+      "prerequisites": [
+        "u-chem-general"
+      ],
+      "simulation_idea": "置換基を変え、反応の進みやすさの説明を電子の偏りの図で比べる。",
+      "sources": [
+        {
+          "source_id": "mit-chemistry",
+          "locator": "5.12 Organic Chemistry I",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        },
+        {
+          "source_id": "mit-chemistry",
+          "locator": "5.13 Organic Chemistry II",
+          "note": "取りまとめ側が確認した科目説明の独自要約（sources.json reviewed_items）。"
+        }
+      ],
+      "source_status": "supplied_description",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-chem-analytical",
+      "name": "分析化学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "chemistry",
+      "subject": "化学",
+      "area": "分析化学",
+      "grade_note": null,
+      "institution": {
+        "name": "未選定",
+        "level": "unverified",
+        "level_note": "根拠となる大学の公開資料を未確認。国内大学との比較も未実施。"
+      },
+      "purpose": "定量分析・分光法・誤差の扱いを捉える。",
+      "prerequisites": [
+        "u-chem-general",
+        "u-math-probability-statistics"
+      ],
+      "simulation_idea": "測定回数とばらつきを変え、検量線と不確かさの変化を見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-bio-molecular-cell",
+      "name": "分子生物学・細胞生物学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "biology",
+      "subject": "生命科学",
+      "area": "生命科学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学科一覧のみ確認。科目・学部/大学院の区分は未確認。"
+      },
+      "purpose": "遺伝子発現・細胞の仕組みを分子のレベルで捉える。",
+      "prerequisites": [
+        "u-chem-general"
+      ],
+      "simulation_idea": "転写因子の量を変え、遺伝子発現量の変化を単純化したモデルで見る。",
+      "sources": [
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Biology (Course 7)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        }
+      ],
+      "source_status": "index_only",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-earth-planetary",
+      "name": "地球惑星科学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "earth_space",
+      "subject": "地球惑星科学",
+      "area": "地球・大気・惑星科学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学科一覧のみ確認。科目・学部/大学院の区分は未確認。"
+      },
+      "purpose": "地球内部・大気海洋・惑星を物理と化学で捉える。",
+      "prerequisites": [
+        "u-phys-mechanics"
+      ],
+      "simulation_idea": "惑星の軌道要素を変え、公転周期と軌道の形を見る。",
+      "sources": [
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Earth, Atmospheric, and Planetary Sciences (Course 12)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        }
+      ],
+      "source_status": "index_only",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-info-algorithms",
+      "name": "アルゴリズムとデータ構造",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "information",
+      "subject": "情報科学",
+      "area": "情報科学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学科一覧のみ確認。科目・学部/大学院の区分は未確認。"
+      },
+      "purpose": "計算の手順と計算量、データ構造の選び方を捉える。",
+      "prerequisites": [
+        "u-math-discrete"
+      ],
+      "simulation_idea": "入力の大きさを変え、整列や探索の操作回数の増え方を比べる。",
+      "sources": [
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Electrical Engineering and Computer Science (Course 6)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        }
+      ],
+      "source_status": "index_only",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-eng-circuits-signals",
+      "name": "電気回路と信号",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "engineering",
+      "subject": "工学基礎",
+      "area": "電気電子工学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学科一覧のみ確認。科目・学部/大学院の区分は未確認。"
+      },
+      "purpose": "回路方程式と信号の周波数成分を捉える。",
+      "prerequisites": [
+        "u-phys-electromagnetism",
+        "u-math-differential-equations"
+      ],
+      "simulation_idea": "RC回路の抵抗と容量を変え、時定数と応答波形を見る。",
+      "sources": [
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Electrical Engineering and Computer Science (Course 6)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        }
+      ],
+      "source_status": "index_only",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-eng-mechanics-materials",
+      "name": "材料と構造の力学",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "engineering",
+      "subject": "工学基礎",
+      "area": "機械工学・材料工学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学科一覧のみ確認。科目・学部/大学院の区分は未確認。"
+      },
+      "purpose": "力と変形、材料の性質を捉える。",
+      "prerequisites": [
+        "u-phys-mechanics",
+        "u-math-linear-algebra"
+      ],
+      "simulation_idea": "はりの荷重と支持条件を変え、たわみの形を見る。",
+      "sources": [
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Mechanical Engineering (Course 2)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        },
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Materials Science and Engineering (Course 3)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        }
+      ],
+      "source_status": "index_only",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "u-eng-chemical-process",
+      "name": "化学工学（物質とエネルギーの収支）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "university",
+      "field": "engineering",
+      "subject": "工学基礎",
+      "area": "化学工学",
+      "grade_note": null,
+      "institution": {
+        "name": "Massachusetts Institute of Technology（米国・1校の例）",
+        "level": "unverified",
+        "level_note": "学科一覧のみ確認。科目・学部/大学院の区分は未確認。"
+      },
+      "purpose": "装置に出入りする物質とエネルギーの収支を捉える。",
+      "prerequisites": [
+        "u-chem-general",
+        "u-math-differential-equations"
+      ],
+      "simulation_idea": "流入量と反応率を変え、各流れの物質量の収支表を見る。",
+      "sources": [
+        {
+          "source_id": "mit-subject-index",
+          "locator": "Chemical Engineering (Course 10)",
+          "note": "学科ページへのリンクのみ確認済み。科目説明は未読。"
+        }
+      ],
+      "source_status": "index_only",
+      "lesson": {
+        "status": "planned"
+      }
+    },
+    {
+      "id": "adv-mandelbrot-julia",
+      "name": "マンデルブロ集合とジュリア集合",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "math",
+      "subject": "数学（複素力学系）",
+      "area": "複素数の反復写像とフラクタル",
+      "grade_note": null,
+      "purpose": "複素数の式 z → z² + c をくり返したとき、値が限りなく大きくならない c の集まり（マンデルブロ集合）と、c を決めたときの初期値 z の集まり（ジュリア集合）を描き、単純な規則から複雑な境界が生まれることを確かめる。",
+      "prerequisites": [
+        "u-math-complex"
+      ],
+      "simulation_idea": "発散するまでの反復回数を色の濃さで描き、拡大・移動して境界の細かい構造を見る。マンデルブロ集合の図で c を選ぶと、対応するジュリア集合を並べて表示する。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-mandelbrot-julia"
+      }
+    },
+    {
+      "id": "adv-game-of-life",
+      "name": "ライフゲーム（セル・オートマトン）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "information",
+      "subject": "情報科学（セル・オートマトン）",
+      "area": "離散力学系と複雑系",
+      "grade_note": null,
+      "purpose": "格子の各セルが周りの 8 セルの状態だけで次の世代の生死を決める規則（B3/S23）から、止まる形・振動する形・移動する形などの多様なパターンが生まれることを確かめる。",
+      "prerequisites": [
+        "u-math-discrete"
+      ],
+      "simulation_idea": "セルを置いたり代表的なパターン（ブリンカー・グライダーなど）を選んだりして、再生・1 世代ずつ進めて、形の変化と生きているセルの数の推移を見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-game-of-life"
+      }
+    },
+    {
+      "id": "adv-lorenz-attractor",
+      "name": "ローレンツアトラクタ（カオス）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "math",
+      "subject": "数学（力学系）",
+      "area": "常微分方程式とカオス",
+      "grade_note": null,
+      "purpose": "3 変数の連立常微分方程式（ローレンツ方程式）の解が、決まった規則に従うのに初期値のわずかな違いで大きく離れ、蝶の羽のような形の集合（アトラクタ）に集まることを 3 次元で確かめる。",
+      "prerequisites": [
+        "u-math-differential-equations"
+      ],
+      "simulation_idea": "パラメータ σ・ρ・β と初期値を変え、わずかに異なる 2 つの初期値の軌道を同時に 3 次元で描いて回転させ、2 つの軌道の距離の変化をグラフで見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-lorenz-attractor"
+      }
+    },
+    {
+      "id": "adv-double-pendulum",
+      "name": "二重振り子（カオス）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "physics",
+      "subject": "物理学（解析力学）",
+      "area": "非線形振動とカオス",
+      "grade_note": null,
+      "purpose": "振り子の先にもう一つ振り子をつないだ二重振り子が、初期角度のわずかな違いで全く異なる動きになることを、運動方程式の数値解で確かめる。",
+      "prerequisites": [
+        "u-phys-mechanics",
+        "u-math-differential-equations"
+      ],
+      "simulation_idea": "長さ・質量・初期角度を変え、初期角度がわずかに違う 2 つの振り子を重ねて動かし、先端の軌跡と全エネルギー（数値誤差による変化）を見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-double-pendulum"
+      }
+    },
+    {
+      "id": "adv-n-body-gravity",
+      "name": "重力多体問題（星や惑星の軌道）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "earth_space",
+      "subject": "天体力学",
+      "area": "万有引力と多体系",
+      "grade_note": null,
+      "purpose": "互いに万有引力をおよぼし合う複数の天体の運動を数値計算し、2 体の楕円軌道や 3 体以上の複雑な軌道を 3 次元で確かめる。",
+      "prerequisites": [
+        "u-phys-mechanics"
+      ],
+      "simulation_idea": "天体の数・質量・初期位置・初速度の例を選び、軌道を 3 次元で回して見る。全エネルギーと運動量が数値計算でどれだけ保たれるかを数値で示す。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-n-body-gravity"
+      }
+    },
+    {
+      "id": "adv-rigid-body-rotation",
+      "name": "剛体の回転（テニスラケットの定理）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "physics",
+      "subject": "物理学（剛体の力学）",
+      "area": "オイラーの運動方程式と回転の安定性",
+      "grade_note": null,
+      "purpose": "3 つの主慣性モーメントが異なる物体を回すと、最大・最小の軸のまわりの回転は安定で、中間の軸のまわりの回転だけが不安定になり反転をくり返すことを 3 次元で確かめる。",
+      "prerequisites": [
+        "u-phys-mechanics",
+        "u-math-linear-algebra"
+      ],
+      "simulation_idea": "直方体の寸法と、どの軸のまわりにどれだけずらして回すかを選び、回転する箱を 3 次元で見る。角運動量の大きさと回転のエネルギーが保たれるかを数値で示す。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-rigid-body-rotation"
+      }
+    },
+    {
+      "id": "adv-hydrogen-orbitals",
+      "name": "水素原子の電子軌道",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "physics",
+      "subject": "物理学（量子力学）",
+      "area": "シュレーディンガー方程式の解と確率密度",
+      "grade_note": null,
+      "purpose": "水素原子の電子の状態を表す波動関数から、電子を見つける確率の分布（確率密度）を 3 次元で表示し、量子数 n・l・m と形・節（確率が 0 になる面）の数の関係を確かめる。",
+      "prerequisites": [
+        "u-phys-quantum"
+      ],
+      "simulation_idea": "1s・2s・2p_z の確率密度を格子点で表示し、回転できる立体図と固定断面、代表点の数値を比べる。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-hydrogen-orbitals"
+      }
+    },
+    {
+      "id": "adv-membrane-vibration",
+      "name": "膜の振動（固有モードと節線）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "physics",
+      "subject": "物理学（波動）",
+      "area": "2 次元の波動方程式と固有振動",
+      "grade_note": null,
+      "purpose": "太鼓の膜のような 2 次元の膜の固有振動（モード）を 3 次元の曲面で表示し、動かない線（節線）の模様がモードによって変わることを確かめる。",
+      "prerequisites": [
+        "u-phys-waves",
+        "u-math-multivariable-vector"
+      ],
+      "simulation_idea": "固定端の正方形膜でモード番号を選び、振動する曲面を回して見る。番号を入れ替え、内部節線の向きと周波数を比較する。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-membrane-vibration"
+      }
+    },
+    {
+      "id": "adv-reaction-diffusion",
+      "name": "反応拡散系（チューリングパターン）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "chemistry",
+      "subject": "数理モデル（反応拡散方程式）",
+      "area": "自己組織化と模様の形成",
+      "grade_note": null,
+      "purpose": "2 種類の物質が反応しながら拡散する簡単なモデル（Gray–Scott モデル）から、斑点・しま・迷路のような模様が自然に生まれることを確かめる。",
+      "prerequisites": [
+        "u-math-differential-equations",
+        "u-math-numerical"
+      ],
+      "simulation_idea": "供給率と除去率のパラメータを変え、格子上で時間発展させて模様ができる様子を見る。初期の乱れを置き直して、同じパラメータで似た模様になるかを比べる。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-reaction-diffusion"
+      }
+    },
+    {
+      "id": "adv-ising-model",
+      "name": "イジング模型（磁石の相転移）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "physics",
+      "subject": "物理学（統計力学）",
+      "area": "相転移とモンテカルロ法",
+      "grade_note": null,
+      "purpose": "隣り合うスピンがそろおうとする模型で、低温と高温の配置・エネルギー・磁化を比べる。有限格子で見える変化を手がかりに、相転移を考える。",
+      "prerequisites": [
+        "u-phys-thermal-statistical",
+        "u-math-probability-statistics"
+      ],
+      "simulation_idea": "温度を変えながらメトロポリス法でスピンを更新し、スピンの模様と磁化・エネルギーの推移を見る。乱数の種を固定して同じ結果を再現できるようにする。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-ising-model"
+      }
+    },
+    {
+      "id": "adv-rocket-orbits",
+      "name": "ロケットの打ち上げと軌道投入（構想）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "earth_space",
+      "subject": "宇宙工学・軌道力学",
+      "area": "打ち上げと周回軌道",
+      "grade_note": null,
+      "purpose": "ロケットの推力や向きを変えながら、上昇することと周回軌道に入ることの違いを、軌道の変化から考える。",
+      "prerequisites": [
+        "u-phys-mechanics",
+        "u-math-differential-equations"
+      ],
+      "simulation_idea": "架空の天体のまわりで打ち上げから軌道投入までを試し、軌道・高度・速度・燃料の変化を見る体験を検討する。2D/3D、機体の組み立て、段分離、大気抵抗などの範囲は未定。既存ゲームのコード・素材は使わず、実際の打ち上げや機器操作には用いない。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "planned"
+      }
+    }
+  ]
+}

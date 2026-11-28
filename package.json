@@ -1,0 +1,16 @@
+{
+  "name": "science-simulations",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "動かして学ぶ理系：学習マップと体験版教材（非公開・開発中）",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-site-data.mjs",
+    "start": "node scripts/build-site-data.mjs && node scripts/serve.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "purpose": "Initial primary-source registry, not a complete or verified curriculum inventory.",
+  "recorded_on_jst": "2026-10-28",
+  "reading_policy": "The coordinator verified the listed HTML reading scopes. Linked school PDFs have not yet been read. Preserve this distinction when adding curriculum entries.",
+  "sources": [
+    {
+      "id": "mext-curriculum-index",
+      "publisher": "文部科学省",
+      "title": "平成29・30・31年改訂学習指導要領（本文、解説）",
+      "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1384661.htm",
+      "source_type": "official_curriculum_index",
+      "edition": "平成29・30・31年改訂の資料案内",
+      "review_status": "index_links_reviewed",
+      "reviewed_by": "coordinator",
+      "reviewed_on_jst": "2026-10-28",
+      "reading_scope": "HTMLの小学校・中学校・高等学校の本文PDFと解説ページへのリンクを確認。リンク先PDF本文は未読。",
+      "related_links": [
+        {
+          "title": "小学校学習指導要領（平成29年告示）解説",
+          "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1387014.htm"
+        },
+        {
+          "title": "中学校学習指導要領（平成29年告示）解説",
+          "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1387016.htm"
+        },
+        {
+          "title": "高等学校学習指導要領（平成30年告示）解説",
+          "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1407074.htm"
+        }
+      ]
+    },
+    {
+      "id": "mext-elementary-2017",
+      "publisher": "文部科学省",
+      "title": "小学校学習指導要領（平成29年告示）",
+      "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf",
+      "source_type": "official_curriculum",
+      "edition": "平成29年告示",
+      "discovered_from": "mext-curriculum-index",
+      "review_status": "linked_not_read",
+      "reading_scope": "本文未読。学年・領域・内容・ページは、このURLから推定せず本文で確認する。"
+    },
+    {
+      "id": "mext-lower-secondary-2017",
+      "publisher": "文部科学省",
+      "title": "中学校学習指導要領（平成29年告示）",
+      "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf",
+      "source_type": "official_curriculum",
+      "edition": "平成29年告示",
+      "discovered_from": "mext-curriculum-index",
+      "review_status": "linked_not_read",
+      "reading_scope": "本文未読。教科・分野・内容・ページは本文で確認する。"
+    },
+    {
+      "id": "mext-upper-secondary-2018",
+      "publisher": "文部科学省",
+      "title": "高等学校学習指導要領（平成30年告示）",
+      "url": "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_03.pdf",
+      "source_type": "official_curriculum",
+      "edition": "平成30年告示",
+      "discovered_from": "mext-curriculum-index",
+      "review_status": "linked_not_read",
+      "reading_scope": "本文未読。共通教科の科目・内容と専門学科の内容を混同せず本文で確認する。"
+    },
+    {
+      "id": "mit-subject-index",
+      "publisher": "Massachusetts Institute of Technology",
+      "title": "Subject Listing",
+      "url": "https://catalog.mit.edu/subjects/",
+      "source_type": "institution_subject_index",
+      "edition": null,
+      "review_status": "department_index_reviewed",
+      "reviewed_by": "coordinator",
+      "reviewed_on_jst": "2026-10-28",
+      "reading_scope": "ページ冒頭の学科・プログラム一覧と科目説明の読み方の冒頭を確認。各学科の全科目や年度は未確認。全国共通課程の根拠ではない。",
+      "related_links": [
+        {"title": "Biology (Course 7)", "url": "https://catalog.mit.edu/subjects/7/"},
+        {"title": "Earth, Atmospheric, and Planetary Sciences (Course 12)", "url": "https://catalog.mit.edu/subjects/12/"},
+        {"title": "Electrical Engineering and Computer Science (Course 6)", "url": "https://catalog.mit.edu/subjects/6/"},
+        {"title": "Mechanical Engineering (Course 2)", "url": "https://catalog.mit.edu/subjects/2/"},
+        {"title": "Materials Science and Engineering (Course 3)", "url": "https://catalog.mit.edu/subjects/3/"},
+        {"title": "Chemical Engineering (Course 10)", "url": "https://catalog.mit.edu/subjects/10/"},
+        {"title": "Biological Engineering (Course 20)", "url": "https://catalog.mit.edu/subjects/20/"}
+      ]
+    },
+    {
+      "id": "mit-mathematics",
+      "publisher": "Massachusetts Institute of Technology",
+      "title": "Mathematics (Course 18)",
+      "url": "https://catalog.mit.edu/subjects/18/",
+      "source_type": "institution_course_descriptions",
+      "edition": null,
+      "review_status": "selected_descriptions_reviewed",
+      "reviewed_by": "coordinator",
+      "reviewed_on_jst": "2026-10-28",
+      "reading_scope": "ページ先頭のGeneral Mathematicsの科目説明を18.098まで確認。以下はその一部の独自要約。ページ全体・講義資料本文・全国共通の履修順は未確認。",
+      "reviewed_items": [
+        {"locator": "18.01 Calculus", "concepts": ["一変数の微分積分", "極限と連続", "グラフと変化率", "定積分", "級数"]},
+        {"locator": "18.02 Calculus / 18.022 Calculus", "concepts": ["多変数微積分", "勾配", "線積分と面積分", "発散と回転", "発散定理とストークスの定理"]},
+        {"locator": "18.03 Differential Equations", "concepts": ["常微分方程式", "振動・減衰・共振", "フーリエ級数", "熱方程式と波動方程式", "相図"]},
+        {"locator": "18.04 Complex Variables with Applications", "concepts": ["複素関数", "複素積分", "留数", "ラプラス変換"]},
+        {"locator": "18.05 Introduction to Probability and Statistics", "concepts": ["確率変数", "分布", "ベイズ推論", "統計的推測", "回帰"]},
+        {"locator": "18.06 Linear Algebra", "concepts": ["連立方程式", "ベクトル空間", "行列式", "固有値", "特異値分解"]},
+        {"locator": "18.C06 Linear Algebra and Optimization", "concepts": ["線形代数", "最適化", "勾配降下法", "正則化"]},
+        {"locator": "18.085 / 18.086 Computational Science and Engineering", "concepts": ["差分法と有限要素法", "精度と安定性", "境界値問題", "フーリエ変換", "保存則"]}
+      ]
+    },
+    {
+      "id": "mit-physics",
+      "publisher": "Massachusetts Institute of Technology",
+      "title": "Physics (Course 8)",
+      "url": "https://catalog.mit.edu/subjects/8/",
+      "source_type": "institution_course_descriptions",
+      "edition": null,
+      "review_status": "selected_descriptions_reviewed",
+      "reviewed_by": "coordinator",
+      "reviewed_on_jst": "2026-10-28",
+      "reading_scope": "ページ冒頭のUndergraduate Subjectsを8.09まで確認。以下は選択した科目の独自要約。大学院部分と講義資料本文は未確認。",
+      "reviewed_items": [
+        {"locator": "8.01 Physics I", "concepts": ["運動", "力", "運動量", "エネルギー", "回転", "振動", "流体"]},
+        {"locator": "8.02 Physics II", "concepts": ["電荷", "クーロンの法則", "電場と電位", "電流と磁場", "電磁誘導", "電磁波", "マクスウェル方程式"]},
+        {"locator": "8.022 Physics II", "concepts": ["ベクトル解析を使う電磁気", "マクスウェル方程式の微分形と積分形", "電位とベクトルポテンシャル"]},
+        {"locator": "8.03 Physics III", "concepts": ["波と重ね合わせ", "共振", "反射と屈折", "位相速度と群速度", "光の干渉と回折"]},
+        {"locator": "8.033 Relativity", "concepts": ["特殊相対性理論", "同時性", "ローレンツ変換", "時空図", "一般相対性理論への導入"]},
+        {"locator": "8.04 Quantum Physics I", "concepts": ["波動関数", "波束", "確率振幅", "不確定性", "一次元ポテンシャル"]},
+        {"locator": "8.044 Statistical Physics I", "concepts": ["確率", "統計力学", "熱平衡", "熱力学の法則"]},
+        {"locator": "8.09 Classical Mechanics III", "concepts": ["ラグランジュ力学", "ハミルトン力学", "連続体", "非線形力学"]}
+      ]
+    },
+    {
+      "id": "mit-chemistry",
+      "publisher": "Massachusetts Institute of Technology",
+      "title": "Chemistry (Course 5)",
+      "url": "https://catalog.mit.edu/subjects/5/",
+      "source_type": "institution_course_descriptions",
+      "edition": null,
+      "review_status": "selected_descriptions_reviewed",
+      "reviewed_by": "coordinator",
+      "reviewed_on_jst": "2026-10-28",
+      "reading_scope": "ページ冒頭の科目説明の一部を確認。以下の基礎・学部科目だけを独自に要約する。全科目・講義資料本文・実験手順は教材化していない。",
+      "reviewed_items": [
+        {"locator": "5.03 Principles of Inorganic Chemistry I", "concepts": ["化学結合", "分子構造", "代表的な元素の化学"]},
+        {"locator": "5.111 / 5.112 Principles of Chemical Science", "concepts": ["原子・分子の電子構造", "熱力学", "酸塩基と酸化還元の平衡", "反応速度", "触媒"]},
+        {"locator": "5.12 Organic Chemistry I", "concepts": ["有機分子の構造と反応性", "置換と脱離", "カルボニル化合物", "芳香族化合物"]},
+        {"locator": "5.13 Organic Chemistry II", "concepts": ["構造決定", "反応機構", "構造と反応性の関係"]}
+      ]
+    },
+    {
+      "id": "nist-codata-epsilon0",
+      "publisher": "National Institute of Standards and Technology (NIST)",
+      "title": "CODATA Value: vacuum electric permittivity",
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?ep0",
+      "source_type": "physical_constant_reference",
+      "edition": null,
+      "review_status": "linked_not_read",
+      "reading_scope": "本文未読（Issue #3 の作業環境から取得できなかった）。電場教材の k = 8.99 × 10⁹ N·m²/C²（1/(4πε₀) の有効数字3桁の教育用近似）の出典として記録するだけで、値・版（CODATA の年版）はこの台帳では照合していない。"
+    }
+  ],
+  "access_attempts": [
+    {
+      "attempted_by": "copilot-coding-agent (Issue #2)",
+      "attempted_on_utc": "2026-10-28",
+      "method": "サンドボックスからの curl と web_fetch による HTTP GET",
+      "targets": [
+        "https://www.mext.go.jp/a_menu/shotou/new-cs/1384661.htm",
+        "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf",
+        "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf",
+        "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_03.pdf",
+        "https://catalog.mit.edu/subjects/18/",
+        "https://ocw.mit.edu/",
+        "https://www.u-tokyo.ac.jp/"
+      ],
+      "result": "inaccessible",
+      "detail": "いずれもホスト名を解決できず（DNS解決不可）、本文を取得していない。ネットワーク制限は迂回していない。",
+      "effect": "MEXT本文PDF・国内大学の公開資料は今回も未読。上記 sources の review_status は変更していない。カタログの学年・領域名・ページは未照合のまま。"
+    },
+    {
+      "attempted_by": "copilot-coding-agent (Issue #3)",
+      "attempted_on_utc": "2026-10-30",
+      "method": "サンドボックスからの curl と web_fetch による HTTP GET",
+      "targets": [
+        "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_03.pdf",
+        "https://www.mext.go.jp/a_menu/shotou/new-cs/1407074.htm",
+        "https://catalog.mit.edu/subjects/8/",
+        "https://physics.nist.gov/cgi-bin/cuu/Value?ep0"
+      ],
+      "result": "inaccessible",
+      "detail": "いずれもホスト名を解決できず（DNS解決不可）、本文を取得していない。ネットワーク制限は迂回していない。",
+      "effect": "高等学校学習指導要領の電場・クーロンの法則・重ね合わせの記載と対象科目・学年は未照合のまま（hs-phys-electric-field の source_status は official_linked_not_read のまま）。MIT 8.02/8.022 は取りまとめ側の確認範囲（reviewed_items）だけを学ぶテーマの例として使い、式や数値モデルの検証根拠にはしていない。k の値は nist-codata-epsilon0 で未照合。"
+    },
+    {
+      "attempted_by": "copilot-coding-agent (Issue #4)",
+      "attempted_on_utc": "2026-10-30",
+      "method": "サンドボックスからの curl と web_fetch による HTTP GET",
+      "targets": [
+        "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_02.pdf",
+        "https://www.mext.go.jp/a_menu/shotou/new-cs/1387016.htm"
+      ],
+      "result": "inaccessible",
+      "detail": "いずれもホスト名を解決できず（DNS解決不可）、本文を取得していない。ネットワーク制限は迂回していない。",
+      "effect": "中学校学習指導要領（理科）の化学変化・原子・分子・化学反応式の記載と、対象学年・分野・ページは未照合のまま（ms-chem-atoms-reactions の source_status は official_linked_not_read、locator は null のまま）。化学の体験版の対象学年は画面・README に書いていない。MIT 5.111/5.112 などの科目説明は、この体験版の根拠には使っていない。"
+    }
+  ],
+  "limitations": [
+    "This registry does not establish exhaustive school or university unit coverage.",
+    "The MEXT PDF links were verified in the official index; their contents have not yet been checked by the coordinator.",
+    "MIT descriptions are examples from one institution. Specific prerequisites and undergraduate/graduate classification require a matching source check.",
+    "Biology, Earth/space science, computing, and engineering departments are linked from the reviewed index but their detailed subject pages have not yet been read.",
+    "Source accessibility, curriculum correctness, lesson implementation, scientific correctness, browser operation, and learning effectiveness must be tracked separately."
+  ]
+}

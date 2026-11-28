@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>学習マップ | 動かして学ぶ理系</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">一覧へ移動</a>
+  <header class="site-header">
+    <p class="site-name">動かして学ぶ理系（開発中・非公開）</p>
+  </header>
+  <main id="main">
+    <h1>学習マップ（初版）</h1>
+    <p class="lead">大学の主要分野と、大学以上の発展テーマについて、動かして確かめる教材の案です。<strong>全単元の網羅ではありません。</strong>名前や区分はこのプロジェクトが独自にまとめた学習テーマで、公式の単元名・履修順ではありません。大学は特定大学の例です。発展テーマは分野名による独自の分類で、特定大学の科目には対応づけていません。前提はこのマップ内の関係だけを示し、小中高の基礎知識が不要という意味ではありません。</p>
+    <p class="panel">小中高の項目と体験版は削除しました。発展テーマでは、マンデルブロ集合とジュリア集合、ライフゲーム、ローレンツアトラクタ、二重振り子、重力多体問題、剛体の回転、水素原子の電子軌道、膜の振動、反応拡散系、イジング模型を操作できます。「教材の状態」で「実装済み」を選ぶと見つかります。</p>
+    <form id="filters" class="filters" aria-label="絞り込み">
+      <div class="filter">
+        <label for="f-stage">段階</label>
+        <select id="f-stage" name="stage"><option value="all">すべて</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-field">分野</label>
+        <select id="f-field" name="field"><option value="all">すべて</option></select>
+      </div>
+      <div class="filter">
+        <label for="f-status">教材の状態</label>
+        <select id="f-status" name="status">
+          <option value="all">すべて</option>
+          <option value="implemented">実装済み</option>
+          <option value="planned">準備中</option>
+        </select>
+      </div>
+      <div class="filter filter-query">
+        <label for="f-query">キーワード</label>
+        <input id="f-query" name="query" type="search" autocomplete="off">
+      </div>
+      <div class="filter filter-actions">
+        <button type="reset">条件をクリア</button>
+      </div>
+    </form>
+    <p id="load-status" role="status">読み込み中…</p>
+    <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+    <div id="results"></div>
+  </main>
+  <footer class="site-footer">
+    <p>学習用のモデルです。入力内容は保存・送信しません。</p>
+  </footer>
+  <script type="module" src="js/map-page.js"></script>
+</body>
+</html>

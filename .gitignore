@@ -1,0 +1,14 @@
+node_modules
+coverage
+test-results
+.cache
+.local-preview
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# build-site-data.mjs が curriculum/ から生成する
+site/data/
