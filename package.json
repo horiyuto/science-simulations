@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "動かして学ぶ理系：学習マップと体験版教材（非公開・開発中）",
+  "description": "動かして学ぶ理系：学習マップと体験版教材（開発中）",
   "engines": {
     "node": ">=22"
   },

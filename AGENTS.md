@@ -52,5 +52,6 @@
 - The PR must describe the change, actual commands/results, source reading, known limitations, and unmet acceptance conditions in Japanese.
 - Only the bounded implementation Issue may be a closing reference. Do not close the parent milestone while other prototypes or acceptance work remain.
 - Propose at most three concrete follow-ups with dependencies; do not execute or assign them yourself.
-- No publication, deployment, hosting setup, repository visibility change, persistent access, purchase, contract, external messaging, hardware operation, or real chemical experiment is authorized.
-- Keep independent project output private with rights reserved; do not choose an open-source license or import third-party assets without an applicable approval and license review.
+- Owner decision (2026-11-28): this repository is public, and `.github/workflows/pages.yml` deploys `site/` from `main` to GitHub Pages after tests and catalogue checks pass. Do not change Pages, deployment, Actions permissions, repository visibility, or protections, and do not add other hosting, persistent access, purchases, contracts, external messaging, hardware operation, or real chemical experiments without a new owner decision.
+- Everything here is publicly visible. Never commit or post personal email addresses, credentials, tokens, or private business information in files, commit messages, Issues, or PRs.
+- The repository is unlicensed with all rights reserved. Do not add a license or import third-party assets without an applicable approval and license review.
