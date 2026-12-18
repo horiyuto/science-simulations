@@ -1,4 +1,4 @@
-// 学習カタログの読み込みと絞り込み。DOM には触れない。
+// テーマ一覧の読み込みと絞り込み。DOM には触れない。
 
 export async function loadCatalogueData(baseUrl, fetchImpl = globalThis.fetch) {
   const get = async (name) => {
@@ -14,18 +14,21 @@ export function normalizeText(text) {
   return String(text ?? "").normalize("NFKC").toLowerCase().trim();
 }
 
-const SEARCH_KEYS = ["id", "name", "subject", "area", "purpose", "simulation_idea"];
+const SEARCH_KEYS = ["id", "name", "subject", "area", "purpose", "trigger", "simulation_idea"];
 
-// filters: { stage, field, status, query }。空文字や "all" はその条件を使わない。
+function searchText(unit) {
+  return [...SEARCH_KEYS.map((k) => unit[k] ?? ""), ...(unit.summary ?? [])].join(" ");
+}
+
+// filters: { field, status, query }。空文字や "all" はその条件を使わない。
 export function filterUnits(units, filters = {}) {
-  const { stage = "all", field = "all", status = "all", query = "" } = filters;
+  const { field = "all", status = "all", query = "" } = filters;
   const terms = normalizeText(query).split(/\s+/).filter(Boolean);
   return units.filter((unit) => {
-    if (stage !== "all" && stage !== "" && unit.stage !== stage) return false;
     if (field !== "all" && field !== "" && unit.field !== field) return false;
     if (status !== "all" && status !== "" && unit.lesson.status !== status) return false;
     if (terms.length === 0) return true;
-    const haystack = normalizeText(SEARCH_KEYS.map((k) => unit[k] ?? "").join(" "));
+    const haystack = normalizeText(searchText(unit));
     return terms.every((term) => haystack.includes(term));
   });
 }
