@@ -1,6 +1,7 @@
 import { filterUnits, loadCatalogueData } from "./catalogue.js";
 import { lessonRoute } from "./lessons/registry.js";
 import { badges, el, unitDetails } from "./ui.js";
+import { biologyTopics } from "./lessons/biology-topics.js";
 
 const form = document.getElementById("filters");
 const results = document.getElementById("results");
@@ -22,6 +23,13 @@ function card(catalogue, sources, unit) {
   article.append(el("p", { text: unit.purpose }));
   if (unit.lesson.status === "implemented") {
     article.append(el("p", {}, [el("a", { className: "open-lesson", href: lessonRoute(unit.id), text: `図を開く：${unit.name}` })]));
+    if (biologyTopics[unit.id]) {
+      const list = el("ul", { className: "bio-topic-links" });
+      for (const topic of biologyTopics[unit.id]) {
+        list.append(el("li", {}, [el("a", { href: `${lessonRoute(unit.id)}#${topic.id}`, text: topic.name })]));
+      }
+      article.append(list);
+    }
   } else {
     article.append(el("p", { className: "planned-note", text: "準備中：図・シミュレーションのページはまだありません。" }));
   }

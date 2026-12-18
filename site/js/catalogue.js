@@ -1,5 +1,7 @@
 // テーマ一覧の読み込みと絞り込み。DOM には触れない。
 
+import { biologyTopics } from "./lessons/biology-topics.js";
+
 export async function loadCatalogueData(baseUrl, fetchImpl = globalThis.fetch) {
   const get = async (name) => {
     const response = await fetchImpl(new URL(`data/${name}`, baseUrl));
@@ -17,7 +19,8 @@ export function normalizeText(text) {
 const SEARCH_KEYS = ["id", "name", "subject", "area", "purpose", "trigger", "simulation_idea"];
 
 function searchText(unit) {
-  return [...SEARCH_KEYS.map((k) => unit[k] ?? ""), ...(unit.summary ?? [])].join(" ");
+  const topics = biologyTopics[unit.id]?.map((topic) => `${topic.name} ${topic.title}`) ?? [];
+  return [...SEARCH_KEYS.map((k) => unit[k] ?? ""), ...(unit.summary ?? []), ...topics].join(" ");
 }
 
 // filters: { field, status, query }。空文字や "all" はその条件を使わない。
