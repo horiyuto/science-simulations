@@ -4,21 +4,25 @@
 
 - Work only in this repository. Read README, the assigned Issue, relevant source records, implementation, and tests before making changes.
 - GitHub Issues/PRs are the authoritative task record. Do not edit sibling projects, Obsidian, personal documents, or coordinator session files.
-- Owner decision (2026-11-28): remove school-level catalogue entries and lessons (elementary to upper secondary), rather than freezing them. Keep university examples and visually rich university-and-beyond topics registered in the `advanced` stage of `curriculum/catalogue.json`. Do not restore school-level lessons without a new owner decision.
+- Owner decision (2026-12-18): this site is the owner's personal interest notes, "動かして振り返る 関心ノート". It collects topics the owner became interested in, researched, summarised, and wants to review later. Topics need not be science; technology and industry topics (for example from a book the owner read) are in scope. The reason for publishing on GitHub Pages is to provide graphical, easy-to-see visualisations such as 3D views and simulations, so prefer topics and features that benefit from a visual.
+- The site is no longer organised around school or university curricula. School-level entries and lessons were removed on 2026-11-28; the 25 university catalogue entries, the `stage` classification, and prerequisite links were removed on 2026-12-18. Do not restore curriculum-based entries without a new owner decision.
+- Keep existing topic IDs (including the legacy `adv-` prefix) so published URLs stay stable. New topic IDs do not use the `adv-` prefix. Do not rename the repository or change the Pages URL.
 - Work on one bounded Issue and one PR at a time. Do not create further Issues, agents, schedules, deployments, or persistent services. The coordinator handles sequencing and merges.
-- Write learner-facing text and PR descriptions in clear Japanese.
+- Write reader-facing text and PR descriptions in clear Japanese.
 
-## Curriculum and source evidence
+## Topics, summaries, and source evidence
 
-- School curriculum source records in `curriculum/sources.json` remain historical evidence, not active catalogue entries. Prerequisite links cover only the retained map; removing a school-level link does not mean that its knowledge is unnecessary.
-- University subjects are institution-specific examples, not a universal compulsory curriculum. Include the institution and distinguish undergraduate and graduate material.
-- `advanced` units are editorial themes named by academic field (for example dynamical systems or quantum mechanics). They are not mapped to a specific university syllabus and carry no `institution`. Keep `no_source` until a reference is actually recorded in `curriculum/sources.json`; state the model equations, parameters, and assumptions in the lesson instead of implying a verified syllabus or reference.
-- Keep official curriculum facts separate from proposed prerequisite graphs, lesson groupings, simulation ideas, and editorial explanations.
-- Record source URL, publisher, document edition when known, exact section/page/course identifier, reading scope, and verifier. A linked document is not a read document; an index is not a syllabus.
+- Each topic in `curriculum/catalogue.json` records `field`, `subject`/`area`, `purpose` (what the owner wants to know), `trigger` (what prompted it, or `null`), `recorded_on` (date registered, `YYYY-MM-DD`), `summary` (key points, `[]` when not yet written), `related` topic IDs, `simulation_idea`, `sources`/`source_status`, and `lesson` status. `scripts/catalogue-check.mjs` enforces this and rejects retired curriculum fields.
+- Write `summary` points only from what the owner supplied or from sources actually read in the task. Leave it empty rather than inventing plausible takeaways. Do not attribute claims to a book, article, page, or passage that nobody in the task actually read.
+- Summarise in your own words and quote minimally. Do not reproduce books, articles, paid content, figures, tables, textbooks, existing simulations, third-party prose, images, or videos.
+- Record source title, author or publisher, edition when known, URL, exact locator when checked, reading scope, and verifier in `curriculum/sources.json`. A linked document is not a read document, and bibliographic details are not content verification: use `bibliographic_only` (locator `null`) until the text is checked. Keep `no_source` until a reference is actually recorded.
+- For technology, industry, and market topics, give figures and facts with their source and as-of date, and keep them separate from forecasts, opinions, and the owner's interpretations. Do not present projections as facts. Visualisations of such topics must use recorded data or clearly labelled illustrative values; never invent numbers that look like real statistics.
+- The repository is public. Do not record confidential business or employer information in topics, summaries, commits, Issues, or PRs.
+- School (MEXT) and university (MIT) records in `curriculum/sources.json` remain historical research evidence only and are not linked to current topics.
 - The coordinator's supplied findings in `curriculum\sources.json` may be cited as supplied evidence. Do not claim to have fetched or checked a source yourself unless you did.
-- Mark inaccessible, missing, partially read, and unchecked sources explicitly. Never fabricate course numbers, page numbers, grade placement, or source access.
-- Do not substitute search summaries for primary evidence, bypass access controls, or reproduce full PDFs, textbooks, existing simulations, third-party lesson prose, images, or videos.
-- Coverage, source verification, implementation, scientific review, browser verification, and demonstrated learning effectiveness are different states. Do not conflate them.
+- Mark inaccessible, missing, partially read, and unchecked sources explicitly, and record failed fetches in `access_attempts`. Never fabricate page numbers, figures, dates, or source access.
+- Do not substitute search summaries for primary evidence or bypass access controls.
+- Registration, summary, source verification, implementation, scientific review, and browser verification are different states. Do not conflate them.
 
 ## Implementation
 
@@ -31,17 +35,17 @@
 - Explain model assumptions, display scaling, omitted effects, valid ranges, and numerical limitations alongside the lesson. A 2D slice of a 3D field is not 2D electrostatics.
 - Use bounded data and calculation work. For animation, provide play/pause/reset and bounded time steps; do not equate display-frame counts with physical time.
 - Associate every control with a visible label and keyboard support. Provide textual/numeric alternatives to diagrams, readable focus styles, adequate contrast, narrow-screen layouts, and reduced-motion behavior.
-- Do not auto-save learner data, transmit input, place it in URLs, add accounts, analytics, advertising, AI APIs, external fonts, or CDNs.
+- Do not auto-save reader data, transmit input, place it in URLs, add accounts, analytics, advertising, AI APIs, external fonts, or CDNs.
 - Retain existing behaviour and integrate prior work. Only mark lessons as implemented when their registered route/renderer exists and is tested; planned catalogue items must not open broken or fake simulations.
 
 ## Verification
 
 - Prefer Node's built-in test runner for pure models and catalogue integrity. Add tests for the exact required invariants, expected results, and invalid inputs.
 - Use an existing package manifest and commands once present. No dependency installation is needed for this documentation bootstrap. Do not install tools until there is a concrete implementation need and manifest change or a missing-dependency failure.
-- Check unique IDs, source references, prerequisite references/cycles, and consistency between catalogue status and runnable lessons.
+- Check unique IDs, record fields (`recorded_on`, `trigger`, `summary`), source references and statuses, related-topic references, and consistency between catalogue status and runnable visualisations.
 - Mathematical and scientific tests need meaningful independent expectations, not only snapshots or self-comparison.
 - For numerical simulations, test against known exact values, conserved quantities with stated tolerances, symmetries, known patterns, or convergence as the step size shrinks. Keep per-point formulas in pure JavaScript functions so they can be tested; if a WebGL shader repeats a formula, test the JavaScript reference and compare sample points where practical.
-- State exactly which browser, viewport, input method, and accessibility behaviour were actually exercised. DOM stubs and unit tests are not real-browser or learner testing.
+- State exactly which browser, viewport, input method, and accessibility behaviour were actually exercised. DOM stubs and unit tests are not real-browser or reader testing.
 - Do not weaken tests, skip failures to claim success, create fake browser evidence, or change security/permission/trust settings to make a task pass.
 - Do not use the owner's visible Edge/KiCad windows. Any unavailable browser verification remains explicitly pending.
 - Stop temporary preview/test servers after verification. Do not leave a service running without an explicit need and permission.

@@ -1,5 +1,5 @@
-// 実装済み教材の登録。キーは学習カタログの単元IDと一致させる。
-// ここに登録した教材だけをカタログで lesson.status = "implemented" にできる（test/catalogue.test.mjs で検査）。
+// 図・シミュレーションのページの登録。キーはテーマ一覧（curriculum/catalogue.json）のIDと一致させる。
+// ここに登録したテーマだけを lesson.status = "implemented"（図あり）にできる（test/catalogue.test.mjs で検査）。
 // 各モジュールは mount(container) と notes.limits（前提と限界の説明）を公開する。
 
 export const lessonRegistry = Object.freeze({

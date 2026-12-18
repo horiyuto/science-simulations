@@ -1,8 +1,9 @@
 {
-  "schema_version": 1,
-  "purpose": "Initial primary-source registry, not a complete or verified curriculum inventory.",
+  "schema_version": 2,
+  "purpose": "Reference registry for the interest notes (動かして振り返る 関心ノート). The MEXT (school) and MIT (university) records are historical research evidence from the former curriculum-based catalogue and are not linked to current topics.",
   "recorded_on_jst": "2026-10-28",
-  "reading_policy": "The coordinator verified the listed HTML reading scopes. Linked school PDFs have not yet been read. Preserve this distinction when adding curriculum entries.",
+  "updated_on_jst": "2026-12-18",
+  "reading_policy": "Record what was actually read and by whom. The coordinator verified the listed HTML reading scopes; linked school PDFs have not yet been read. bibliographic_only means that only title, author and edition were recorded; the content has not been checked against the text.",
   "sources": [
     {
       "id": "mext-curriculum-index",
@@ -155,6 +156,19 @@
       "edition": null,
       "review_status": "linked_not_read",
       "reading_scope": "本文未読（Issue #3 の作業環境から取得できなかった）。電場教材の k = 8.99 × 10⁹ N·m²/C²（1/(4πε₀) の有効数字3桁の教育用近似）の出典として記録するだけで、値・版（CODATA の年版）はこの台帳では照合していない。"
+          },
+          {
+            "id": "takanashi-ai-datacenter-map-2027",
+            "author": "高梨英樹",
+            "publisher": "出版社は未確認（Kindle版）",
+            "title": "AIデータセンター業界地図 2027：生成AIを支える巨大インフラビジネス",
+            "url": "https://www.amazon.co.jp/dp/B0H3H9MCBS",
+            "source_type": "book",
+            "edition": "Kindle版",
+            "review_status": "bibliographic_only",
+            "reviewed_by": "repository-agent",
+            "reviewed_on_jst": "2026-12-18",
+            "reading_scope": "所有者が読んだ本（2026-12-18 の所有者の申告）。作業者は本文を読んでいない。題名・著者・Kindle版であることは、販売ページのウェブ検索結果の表示で確認した。販売ページ自体は取得できなかった（access_attempts を参照）。要点・該当ページは未記録。"
     }
   ],
   "access_attempts": [
@@ -200,6 +214,17 @@
       "result": "inaccessible",
       "detail": "いずれもホスト名を解決できず（DNS解決不可）、本文を取得していない。ネットワーク制限は迂回していない。",
       "effect": "中学校学習指導要領（理科）の化学変化・原子・分子・化学反応式の記載と、対象学年・分野・ページは未照合のまま（ms-chem-atoms-reactions の source_status は official_linked_not_read、locator は null のまま）。化学の体験版の対象学年は画面・README に書いていない。MIT 5.111/5.112 などの科目説明は、この体験版の根拠には使っていない。"
+          },
+          {
+            "attempted_by": "repository-agent (関心ノートへの方針転換)",
+            "attempted_on_utc": "2026-12-18",
+            "method": "web_fetch による HTTP GET",
+            "targets": [
+              "https://www.amazon.co.jp/dp/B0H3H9MCBS"
+            ],
+            "result": "inaccessible",
+            "detail": "HTTP 503 で本文を取得できなかった。アクセス制限は迂回していない。",
+            "effect": "takanashi-ai-datacenter-map-2027 の題名・著者・Kindle版はウェブ検索結果の表示だけで記録した（review_status は bibliographic_only）。出版社・発行日は未確認。"
     }
   ],
   "limitations": [
@@ -207,6 +232,7 @@
     "The MEXT PDF links were verified in the official index; their contents have not yet been checked by the coordinator.",
     "MIT descriptions are examples from one institution. Specific prerequisites and undergraduate/graduate classification require a matching source check.",
     "Biology, Earth/space science, computing, and engineering departments are linked from the reviewed index but their detailed subject pages have not yet been read.",
-    "Source accessibility, curriculum correctness, lesson implementation, scientific correctness, browser operation, and learning effectiveness must be tracked separately."
+    "Source accessibility, curriculum correctness, lesson implementation, scientific correctness, browser operation, and learning effectiveness must be tracked separately.",
+    "Since 2026-12-18 the catalogue lists the owner's interest topics, not a curriculum. A book recorded as bibliographic_only has been read by the owner, not by the repository agent; summary points taken from it must come from the owner, and no claim may be attributed to a page or passage until the text is actually checked."
   ]
 }
