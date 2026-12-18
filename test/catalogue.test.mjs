@@ -13,6 +13,9 @@ const clone = (x) => structuredClone(x);
 const check = (cat, ids = registryIds) => validateCatalogue({ catalogue: cat, sources, registryIds: ids });
 
 const IMPLEMENTED = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model"];
+// 2026年12月18日の所有者の依頼で、関心テーマとして追加した生物のテーマ。
+const HIGH_SCHOOL_BIOLOGY = ["hs-bio-life", "hs-bio-regulation", "hs-bio-diversity", "hs-bio-evolution", "hs-bio-metabolism", "hs-bio-expression", "hs-bio-response", "hs-bio-ecology"];
+const BIOLOGY = ["protein-synthesis", ...HIGH_SCHOOL_BIOLOGY];
 const REMOVED_SCHOOL_LESSONS = ["es-math-fractions", "es-sci-energy", "es-sci-earth", "hs-phys-electric-field", "ms-chem-atoms-reactions", "ms-bio-heredity-ecosystem", "ms-tech-information", "ms-math-functions"];
 const REMOVED_UNIVERSITY = ["u-math-calculus", "u-math-differential-equations", "u-phys-electromagnetism", "u-phys-quantum", "u-chem-organic", "u-eng-chemical-process"];
 
@@ -22,9 +25,9 @@ test("テーマ一覧は検査をすべて通る", () => {
 
 test("学校・大学の段階と項目を出さず、分野だけで分類する", () => {
   for (const key of ["stages", "name_kinds", "institution_levels"]) assert.equal(catalogue[key], undefined, key);
-  assert.equal(catalogue.units.length, 12);
+  assert.equal(catalogue.units.length, 21);
   for (const unit of catalogue.units) {
-    assert.doesNotMatch(unit.id, /^(es|ms|hs|u)-/);
+    if (!HIGH_SCHOOL_BIOLOGY.includes(unit.id)) assert.doesNotMatch(unit.id, /^(es|ms|hs|u)-/);
     for (const key of ["stage", "institution", "prerequisites", "name_kind", "official_unit_name", "grade_note"]) {
       assert.equal(Object.hasOwn(unit, key), false, `${unit.id}.${key}`);
     }
@@ -55,8 +58,44 @@ test("理系以外の話題として、本をきっかけにしたAIデータセ
   assert.equal(book.source_type, "book");
   assert.equal(book.review_status, "bibliographic_only");
   assert.equal(book.author, "高梨英樹");
-  for (const other of catalogue.units.filter((u) => u.id !== "ai-datacenter")) {
+  for (const other of catalogue.units.filter((u) => u.id !== "ai-datacenter" && !BIOLOGY.includes(u.id))) {
     assert.equal(other.source_status, "no_source", other.id);
+  }
+});
+
+test("生物のテーマは関心テーマとして記録し、高校生物は解説の見出し、タンパク質合成は参考資料の部分照合だけを出典にする", () => {
+  assert.deepEqual(catalogue.units.filter((u) => u.field === "biology").map((u) => u.id), BIOLOGY);
+  for (const id of BIOLOGY) {
+    const unit = findUnit(catalogue, id);
+    assert.equal(unit.recorded_on, "2026-12-18", id);
+    assert.equal(typeof unit.trigger, "string", id);
+    assert.deepEqual(unit.summary, [], id);
+    assert.ok(unit.related.length > 0, id);
+    assert.deepEqual(unit.lesson, { status: "implemented", route: lessonRoute(id) });
+  }
+  for (const id of HIGH_SCHOOL_BIOLOGY) {
+    const unit = findUnit(catalogue, id);
+    assert.equal(unit.source_status, "headings_read", id);
+    assert.deepEqual(unit.sources.map((s) => s.source_id), ["mext-hs-science-biology"], id);
+  }
+  const protein = findUnit(catalogue, "protein-synthesis");
+  assert.equal(protein.source_status, "reference_read");
+  assert.deepEqual(protein.sources.map((s) => s.source_id), ["ncbi-standard-code", "openstax-translation", "pdb101-nucleosome"]);
+  for (const id of ["hs-bio-life", "hs-bio-metabolism", "hs-bio-expression"]) {
+    assert.ok(protein.related.includes(id), id);
+    assert.ok(findUnit(catalogue, id).related.includes("protein-synthesis"), id);
+  }
+});
+
+test("見出しの照合と科学資料の部分照合を混同しない", () => {
+  const bad = clone(catalogue);
+  const school = findUnit(bad, "hs-bio-life");
+  const protein = findUnit(bad, "protein-synthesis");
+  school.source_status = "reference_read";
+  protein.sources[0].locator = "未照合の箇所";
+  const errors = check(bad);
+  for (const unit of [school, protein]) {
+    assert.ok(errors.some((message) => message.includes(unit.id) && message.includes("部分照合記録")), unit.id);
   }
 });
 
@@ -122,9 +161,9 @@ test("図ありのテーマは登録・ルート・ファイルが一致する",
   }
 });
 
-test("図ありの10件だけが登録され、削除した8教材・大学の項目は検索でも登録でも見つからない", () => {
-  assert.deepEqual([...registryIds].sort(), [...IMPLEMENTED].sort());
-  for (const id of IMPLEMENTED) assert.deepEqual(findUnit(catalogue, id).lesson, { status: "implemented", route: lessonRoute(id) });
+test("図ありの19件だけが登録され、削除した8教材・大学の項目は検索でも登録でも見つからない", () => {
+  assert.deepEqual([...registryIds].sort(), [...IMPLEMENTED, ...BIOLOGY].sort());
+  for (const id of [...IMPLEMENTED, ...BIOLOGY]) assert.deepEqual(findUnit(catalogue, id).lesson, { status: "implemented", route: lessonRoute(id) });
   assert.ok(catalogue.units.filter((u) => !registryIds.includes(u.id)).every((u) => u.lesson.status === "planned" && u.lesson.route === undefined));
   for (const id of [...REMOVED_SCHOOL_LESSONS, ...REMOVED_UNIVERSITY]) {
     assert.equal(findUnit(catalogue, id), null, id);
@@ -170,18 +209,20 @@ test("絞り込み：分野・図の有無・キーワード（きっかけ・�
   assert.deepEqual(filterUnits(units, { field: "math" }).map((u) => u.id), ["adv-mandelbrot-julia", "adv-lorenz-attractor"]);
   assert.deepEqual(filterUnits(units, { field: "information" }).map((u) => u.id), ["adv-game-of-life"]);
   assert.deepEqual(filterUnits(units, { field: "technology" }).map((u) => u.id), ["ai-datacenter"]);
-  assert.deepEqual(filterUnits(units, { status: "implemented" }).map((u) => u.id), IMPLEMENTED);
+  assert.deepEqual(filterUnits(units, { status: "implemented" }).map((u) => u.id), [...IMPLEMENTED, ...BIOLOGY]);
   assert.deepEqual(filterUnits(units, { status: "planned" }).map((u) => u.id), ["adv-rocket-orbits", "ai-datacenter"]);
   assert.deepEqual(filterUnits(units, { query: "マンデルブロ" }).map((u) => u.id), ["adv-mandelbrot-julia"]);
   assert.deepEqual(filterUnits(units, { field: "earth_space", query: "ロケット" }).map((u) => u.id), ["adv-rocket-orbits"]);
   assert.deepEqual(filterUnits(units, { query: "業界地図" }).map((u) => u.id), ["ai-datacenter"]);
   assert.deepEqual(filterUnits(units, { query: "ＧＰＵ 液冷" }).map((u) => u.id), ["ai-datacenter"]);
+  assert.deepEqual(filterUnits(units, { field: "biology", query: "DNA タンパク質合成" }).map((u) => u.id), ["protein-synthesis", "hs-bio-life", "hs-bio-expression"]);
+  assert.deepEqual(filterUnits(units, { query: "動物の行動" }).map((u) => u.id), ["hs-bio-response"]);
   const withSummary = clone(units);
   withSummary[1].summary = ["検査用のまとめキーワード"];
   assert.deepEqual(filterUnits(withSummary, { query: "まとめキーワード" }).map((u) => u.id), [withSummary[1].id]);
   assert.deepEqual(filterUnits(units, { query: "マクスウェル" }), []);
   assert.deepEqual(filterUnits(units, { query: "存在しないキーワードxyz" }), []);
-  assert.deepEqual(filterUnits(units, { field: "biology" }), []);
+  assert.deepEqual(filterUnits(units, { field: "biology" }).map((u) => u.id), BIOLOGY);
   assert.equal(findUnit(catalogue, "no-such-id"), null);
   assert.equal(findUnit(catalogue, null), null);
   assert.equal(findUnit(catalogue, ""), null);

@@ -74,10 +74,11 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   });
   await import("../site/js/map-page.js");
   assert.equal(status.textContent, "");
-  assert.equal(count.textContent, "12件中 12件を表示（うち図あり 10件）。");
-  assert.deepEqual(form.elements.field.children.map((option) => option.attributes.value), ["math", "physics", "chemistry", "earth_space", "information", "technology"]);
-  assert.deepEqual(nodes(results, (node) => node.tag === "h2").map((node) => node.textContent), ["数学（2件）", "物理（5件）", "化学（1件）", "宇宙・地球（2件）", "情報（1件）", "テクノロジー・産業（1件）"]);
-  assert.equal(nodes(results, (node) => node.tag === "article").length, 12);
+  assert.equal(count.textContent, "21件中 21件を表示（うち図あり 19件）。");
+  assert.deepEqual(form.elements.field.children.map((option) => option.attributes.value), ["math", "physics", "chemistry", "biology", "earth_space", "information", "technology"]);
+  assert.deepEqual(nodes(results, (node) => node.tag === "h2").map((node) => node.textContent), ["数学（2件）", "物理（5件）", "化学（1件）", "生物（9件）", "宇宙・地球（2件）", "情報（1件）", "テクノロジー・産業（1件）"]);
+  assert.equal(nodes(results, (node) => node.tag === "article").length, 21);
+  assert.equal(nodes(results, (n) => n.tag === "a" && n.attributes.href?.startsWith("lesson.html?id=hs-bio-") && n.attributes.href.includes("#")).length, 31);
   assert.deepEqual(nodes(results, (node) => node.className === "open-lesson").map((n) => n.attributes.href), [
     "lesson.html?id=adv-mandelbrot-julia",
     "lesson.html?id=adv-lorenz-attractor",
@@ -87,6 +88,15 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
     "lesson.html?id=adv-membrane-vibration",
     "lesson.html?id=adv-ising-model",
     "lesson.html?id=adv-reaction-diffusion",
+    "lesson.html?id=protein-synthesis",
+    "lesson.html?id=hs-bio-life",
+    "lesson.html?id=hs-bio-regulation",
+    "lesson.html?id=hs-bio-diversity",
+    "lesson.html?id=hs-bio-evolution",
+    "lesson.html?id=hs-bio-metabolism",
+    "lesson.html?id=hs-bio-expression",
+    "lesson.html?id=hs-bio-response",
+    "lesson.html?id=hs-bio-ecology",
     "lesson.html?id=adv-n-body-gravity",
     "lesson.html?id=adv-game-of-life",
   ]);
@@ -94,8 +104,8 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
 
   form.values.status = "implemented";
   form.listeners.input();
-  assert.equal(count.textContent, "12件中 10件を表示（うち図あり 10件）。");
-  assert.equal(nodes(results, (node) => node.tag === "article").length, 10);
+  assert.equal(count.textContent, "21件中 19件を表示（うち図あり 19件）。");
+  assert.equal(nodes(results, (node) => node.tag === "article").length, 19);
   assert.match(results.textContent, /図を開く：マンデルブロ集合とジュリア集合/);
   assert.match(results.textContent, /図を開く：ライフゲーム（セル・オートマトン）/);
   assert.match(results.textContent, /図を開く：ローレンツアトラクタ（カオス）/);
@@ -106,6 +116,8 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   assert.match(results.textContent, /図を開く：膜の振動（固有モードと節線）/);
   assert.match(results.textContent, /図を開く：反応拡散系（チューリングパターン）/);
   assert.match(results.textContent, /図を開く：イジング模型（磁石の相転移）/);
+  assert.match(results.textContent, /図を開く：DNAからタンパク質へ/);
+  assert.match(results.textContent, /図を開く：生物基礎 1｜生物の特徴/);
   form.values.status = "all";
   form.values.field = "earth_space";
   form.values.query = "ロケット";
@@ -128,6 +140,72 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   form.values.query = "存在しないキーワードxyz";
   form.listeners.input();
   assert.match(results.textContent, /条件に合うテーマはありません/);
+});
+
+test("高校生物は小項目を直に開け、手動送り・別項目への切替で状態を更新する（DOM代替）", async (t) => {
+  const doc = environment(t, {}, {
+    matchMedia: () => ({ matches: true, addEventListener() {} }),
+    location: { hash: "#fold" },
+    window: new Element("window"),
+  });
+  doc.createElement = (tag) => Object.assign(new Element(tag), { getContext: () => null });
+  const { mount, notes } = await import("../site/js/lessons/biology.js");
+  assert.equal(notes.limitsHeading, "モデルの前提と限界");
+  const main = new Element("main");
+  mount(main, catalogue.units.find((unit) => unit.id === "hs-bio-metabolism"));
+  const button = (text) => nodes(main, (n) => n.tag === "button" && n.textContent === text)[0];
+  assert.match(main.textContent, /長い鎖が立体構造をとる/);
+  assert.ok(button("再生").disabled);
+  assert.deepEqual(nodes(main, (n) => n.tag === "a" && n.textContent === "生物のテーマ一覧に戻る").map((n) => n.attributes.href), ["./#field-biology"]);
+  assert.deepEqual(nodes(main, (n) => n.tag === "a" && n.textContent === "タンパク質合成を詳しく見る →").map((n) => n.attributes.href), ["lesson.html?id=protein-synthesis"]);
+  button("次へ").listeners.click();
+  assert.match(main.textContent, /残基 11個 ／ ペプチド結合 10本/);
+  location.hash = "#light";
+  window.listeners.hashchange();
+  assert.match(main.textContent, /葉緑体で光を受け取る/);
+  assert.match(main.textContent, /進行度 0%/);
+  assert.doesNotMatch(main.textContent, /残基 11個/);
+});
+
+test("タンパク質合成は図なしでも巻き戻し・比較ができ、非表示で再生を止める（DOM代替）", async (t) => {
+  let pending = null;
+  const doc = environment(t, {}, {
+    matchMedia: () => ({ matches: true, addEventListener() {} }),
+    requestAnimationFrame: (callback) => { pending = callback; return 1; },
+    cancelAnimationFrame: () => { pending = null; },
+  });
+  doc.createElement = (tag) => Object.assign(new Element(tag), { getContext: () => null });
+  const { mount } = await import("../site/js/lessons/protein-synthesis.js");
+  const main = new Element("main");
+  mount(main);
+  const click = (text) => nodes(main, (n) => n.tag === "button" && n.textContent === text)[0].listeners.click();
+  assert.equal(pending, null);
+  assert.match(main.textContent, /Canvasが使えない/);
+  click("翻訳");
+  assert.match(main.textContent, /リボソームが組み上がる/);
+  click("次へ");
+  click("次へ");
+  assert.match(main.textContent, /鎖の長さ：1個/);
+  click("次へ");
+  assert.match(main.textContent, /鎖の長さ：2個/);
+  click("前へ");
+  assert.match(main.textContent, /鎖の長さ：1個/);
+  click("再生");
+  assert.equal(typeof pending, "function");
+  doc.hidden = true;
+  doc.listeners.visibilitychange();
+  assert.equal(pending, null);
+  doc.hidden = false;
+  click("終結");
+  assert.match(main.textContent, /鎖の長さ：5個/);
+  const example = nodes(main, (n) => n.attributes.id === "protein-example")[0];
+  example.value = "early";
+  example.listeners.change();
+  assert.match(main.textContent, /鎖の長さ：0個/);
+  click("終結");
+  click("次へ");
+  assert.match(main.textContent, /ペプチド鎖が離れた/);
+  assert.match(main.textContent, /鎖の長さ：2個/);
 });
 
 test("ライフゲームは操作可能な格子と文字・数値の状態表示を持つ（DOM代替）", { timeout: 5000 }, async (t) => {

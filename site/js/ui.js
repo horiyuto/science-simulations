@@ -27,6 +27,8 @@ export function badges(catalogue, unit) {
 
 export function shortSourceStatus(status) {
   return {
+    headings_read: "解説の見出しを照合",
+    reference_read: "参考資料を部分照合",
     bibliographic_only: "書誌のみ記録",
     no_source: "未調査",
   }[status] ?? status;

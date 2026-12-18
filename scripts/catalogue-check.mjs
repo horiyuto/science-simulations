@@ -81,6 +81,14 @@ export function validateCatalogue({ catalogue, sources, registryIds }) {
           if (source.review_status !== "bibliographic_only") err(`${where}: ${ref.source_id} は書誌だけを記録した資料ではありません。`);
           if (ref.locator !== null) err(`${where}: 本文と照合していない ${ref.source_id} に該当箇所 ${ref.locator} が書かれています。`);
         }
+        if (["headings_read", "reference_read"].includes(unit.source_status)) {
+          const headings = unit.source_status === "headings_read";
+          if (source.source_type !== (headings ? "official_curriculum" : "scientific_reference")
+            || source.review_status !== (headings ? "headings_reviewed" : "sections_reviewed")
+            || !source.reviewed_items?.some((item) => item.locator === ref.locator)) {
+            err(`${where}: ${ref.source_id} の部分照合記録に ${ref.locator} がありません。`);
+          }
+        }
       }
     }
 
