@@ -57,8 +57,9 @@ async function start() {
   main.replaceChildren(header, about, body);
   try {
     const module = await entry.load();
-    module.mount(body);
-    const limits = el("section", { className: "panel limits", "aria-labelledby": "limits-h" }, [el("h2", { id: "limits-h", text: "モデルの前提と限界" })]);
+    module.mount(body, unit);
+    const heading = module.notes?.limitsHeading ?? "モデルの前提と限界";
+    const limits = el("section", { className: "panel limits", "aria-labelledby": "limits-h" }, [el("h2", { id: "limits-h", text: heading })]);
     const ul = el("ul");
     for (const text of module.notes?.limits ?? []) ul.append(el("li", { text }));
     limits.append(ul);

@@ -214,6 +214,64 @@ details.panel { padding-block: 0.65rem; margin-block: 1.4rem; border-block: 1px 
 .lorenz-plots canvas[tabindex] { touch-action: none; cursor: grab; }
 .lorenz-plots canvas[tabindex]:active { cursor: grabbing; }
 
+.protein {
+  border: 1px solid var(--border); border-radius: 1rem; overflow: hidden;
+  background: var(--panel); box-shadow: 0 6px 22px #0a234512;
+}
+.protein-chapters { display: grid; grid-template-columns: repeat(5, 1fr); background: #09152c; }
+.bio-topic-links { padding-left: 1.3rem; line-height: 2; }
+.bio-choices { display: flex; flex-wrap: wrap; gap: 0.4rem; background: #09152c; padding: 0.8rem; }
+.bio-choices button { background: #192d4b; color: #e4f5ff; border-color: #627899; text-align: left; font-size: 0.92rem; }
+.bio-choices button:hover:not(:disabled) { background: #284264; }
+.bio-choices button[aria-pressed="true"] { background: #62f3d2; color: #062332; text-decoration: underline; text-underline-offset: 0.25rem; }
+.bio-choices button:focus-visible { outline-color: white; }
+.protein-caption h4 { margin-top: 1.2rem; color: #12695c; }
+.protein-chapters button {
+  color: #cad9ef; background: none; border: 0; border-bottom: 3px solid transparent;
+  border-radius: 0; padding: 0.65rem 0.1rem; font-size: clamp(0.85rem, 2vw, 1rem);
+}
+.protein-chapters button:hover:not(:disabled) { background: #1f3552; }
+.protein-chapters button[aria-current="step"] { color: #62f3d2; border-color: currentColor; background: #14334b; }
+.protein-chapters button:focus-visible { outline-color: white; outline-offset: -5px; }
+.protein-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(21rem, 1fr); }
+.protein-player { background: #0b1930; color: #e4f5ff; padding-bottom: 1rem; }
+.protein-player canvas { display: block; width: 100%; }
+.protein-player canvas[tabindex="0"] { cursor: grab; touch-action: none; outline-offset: -4px; }
+.protein-player canvas:active { cursor: grabbing; }
+.protein-view { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem 0; color: #bfcee7; font-size: 0.9rem; }
+.protein-view button { background: #192d4b; color: white; border-color: #627899; }
+.protein-view button:hover:not(:disabled) { background: #284264; }
+.protein-legend { font-size: 0.94rem; color: #275375; }
+.protein-player p { padding: 0 1rem; }
+.protein-controls, .protein-timeline {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0 1rem;
+}
+.protein-timeline { margin: 0.25rem 0; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.protein-timeline input { flex: 1; min-width: 0; accent-color: #62f3d2; padding: 0; }
+.protein-controls label { margin-left: auto; white-space: nowrap; }
+.protein-controls .button-primary { min-width: 6rem; color: #062332; background: #62f3d2; border-color: transparent; }
+.protein-controls .button-primary:hover:not(:disabled) { background: #9bffe5; }
+.protein-player :focus-visible { outline-color: #fff; }
+.protein-caption { padding: clamp(1rem, 2vw, 1.6rem); }
+.protein-caption h3 { margin: 0; font-size: 1.3rem; }
+.protein-caption p { margin: 0.5rem 0 1rem; }
+.protein-caption .protein-location { color: #12695c; margin-top: 0; font-weight: bold; }
+.protein-sequence { border-top: 1px solid var(--border); padding-top: 0.8rem; }
+.protein-sequence div {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.15rem; margin: 0.3rem 0 0.6rem;
+  font: bold 1rem/2 ui-monospace, Consolas, monospace; text-align: center;
+}
+.protein-sequence span, .protein-sequence mark { border-radius: 0.3rem; background: #edf2f7; }
+.protein-sequence mark { background: #ffdf92; box-shadow: inset 0 -3px #975800; }
+.protein-chain { background: #fff6e2; color: #734111; padding: 0.6rem; border-radius: 0.4rem; font-weight: bold; }
+.protein-caption select { display: block; width: 100%; margin-top: 0.25rem; }
+@media (max-width: 53rem) {
+  .protein-layout { grid-template-columns: minmax(0, 1fr); }
+  .protein-controls, .protein-timeline { padding: 0 0.5rem; gap: 0.3rem; justify-content: center; }
+  .protein-controls :is(button, select) { padding: 0.3rem 0.45rem; }
+  .protein-controls label { margin-left: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
