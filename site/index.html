@@ -5,27 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>テーマ一覧 | 動かして振り返る 関心ノート</title>
+  <title>yuto lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#results">一覧へ移動</a>
   <header class="site-header">
-    <p class="site-name">動かして振り返る 関心ノート</p>
+    <div class="site-bar">
+      <p class="site-name">yuto lab</p>
+      <p class="tagline">本を読んで、ふと気になったこと。調べたことを、手で動かせる図とともに。</p>
+    </div>
   </header>
   <main id="main">
-    <h1>テーマ一覧</h1>
-    <p class="lead">関心を持ったことを調べてまとめ、3次元の図やシミュレーションで見て振り返るためのノートです。理系に限らず、本やニュースで知った技術・産業の話題も扱います。<strong>分野の網羅や、教科書・講義の代わりを目指すものではありません。</strong>テーマ名や分類はこのノートが独自にまとめたもので、公式の単元名・講義名ではありません。</p>
-    <p class="panel">操作できる図・シミュレーションは、マンデルブロ集合とジュリア集合、ライフゲーム、ローレンツアトラクタ、二重振り子、重力多体問題、剛体の回転、水素原子の電子軌道、膜の振動、反応拡散系、イジング模型、DNAからタンパク質へ、高校生物の立体観察（8テーマ）の計19件です。「図・シミュレーション」で「あり」を選ぶと見つかります。2026年12月に、学校・大学の学習内容に沿った一覧から、関心を持ったテーマを集めるノートに切り替えました。</p>
-    <p class="panel"><strong>生物の立体観察</strong>　高校生物（生物基礎・生物）で扱う範囲を、学習指導要領解説の小見出し31件に沿って、一つずつ立体映像で観察できます。授業や実験の全内容を扱うものではありません。<br><a href="lesson.html?id=protein-synthesis">DNAからタンパク質へ：転写から翻訳を詳しく見る →</a></p>
+    <div class="contents-heading">
+      <h1>目次</h1>
+      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+    </div>
     <form id="filters" class="filters" aria-label="絞り込み">
       <div class="filter">
         <label for="f-field">分野</label>
         <select id="f-field" name="field"><option value="all">すべて</option></select>
       </div>
       <div class="filter">
-        <label for="f-status">図・シミュレーション</label>
+        <label for="f-status">動かせる図</label>
         <select id="f-status" name="status">
           <option value="all">すべて</option>
           <option value="implemented">あり</option>
@@ -34,15 +37,14 @@
       </div>
       <div class="filter filter-query">
         <label for="f-query">キーワード</label>
-        <input id="f-query" name="query" type="search" autocomplete="off">
+        <input id="f-query" name="query" type="search" autocomplete="off" placeholder="テーマ・本の名前・要点">
       </div>
       <div class="filter filter-actions">
         <button type="reset">条件をクリア</button>
       </div>
     </form>
     <p id="load-status" role="status">読み込み中…</p>
-    <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
-    <div id="results"></div>
+    <div id="results" tabindex="-1"></div>
   </main>
   <footer class="site-footer">
     <p>図やシミュレーションは学習・振り返り用のモデルです。入力内容は保存・送信しません。</p>

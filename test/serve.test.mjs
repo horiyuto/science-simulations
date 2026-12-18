@@ -39,7 +39,7 @@ test("ローカルサーバーは HTML を返し、リポジトリ直下のフ�
   const base = `http://127.0.0.1:${server.address().port}`;
   const index = await fetch(`${base}/`);
   assert.equal(index.status, 200);
-  assert.match(await index.text(), /動かして振り返る 関心ノート/);
+  assert.match(await index.text(), /<p class="site-name">yuto lab<\/p>/);
   const outside = await fetch(`${base}/%2e%2e/README.md`);
   assert.notEqual(outside.status, 200);
   const post = await fetch(`${base}/`, { method: "POST" });

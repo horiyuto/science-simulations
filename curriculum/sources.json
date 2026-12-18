@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "purpose": "Reference registry for the interest notes (動かして振り返る 関心ノート). The MEXT (school) and MIT (university) records are historical research evidence from the former curriculum-based catalogue and are not linked to current topics.",
+  "purpose": "Reference registry for the interest notes (yuto lab). The MEXT (school) and MIT (university) records are historical research evidence from the former curriculum-based catalogue and are not linked to current topics.",
   "recorded_on_jst": "2026-10-28",
   "updated_on_jst": "2026-12-18",
   "reading_policy": "Record what was actually read and by whom, and read only as far as each reading_scope states. The coordinator verified the listed HTML reading scopes; the linked school PDFs in the original index have not been read. The separate MEXT science commentary (mext-hs-science-biology) was checked for high-school biology headings only. bibliographic_only means that only title, author and edition were recorded; the content has not been checked against the text.",

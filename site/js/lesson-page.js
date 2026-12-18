@@ -3,7 +3,7 @@ import { lessonRegistry, lessonRoute } from "./lessons/registry.js";
 import { badges, el, unitDetails } from "./ui.js";
 
 const main = document.getElementById("lesson-main");
-const SITE_NAME = "動かして振り返る 関心ノート";
+const SITE_NAME = "yuto lab";
 
 function linkFor(unit) {
   return unit.lesson.status === "implemented" && lessonRegistry[unit.id] ? lessonRoute(unit.id) : null;
@@ -58,8 +58,8 @@ async function start() {
   try {
     const module = await entry.load();
     module.mount(body, unit);
-    const heading = module.notes?.limitsHeading ?? "4. モデルの前提と限界";
-    const limits = el("section", { className: "panel", "aria-labelledby": "limits-h" }, [el("h3", { id: "limits-h", text: heading })]);
+    const heading = module.notes?.limitsHeading ?? "モデルの前提と限界";
+    const limits = el("section", { className: "panel limits", "aria-labelledby": "limits-h" }, [el("h2", { id: "limits-h", text: heading })]);
     const ul = el("ul");
     for (const text of module.notes?.limits ?? []) ul.append(el("li", { text }));
     limits.append(ul);
@@ -69,4 +69,4 @@ async function start() {
   }
 }
 
-start();
+await start();

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { equation, frac, indexedPower, root, sub, sum } from "../site/js/math.js";
 
 const catalogue = JSON.parse(await readFile(new URL("../curriculum/catalogue.json", import.meta.url), "utf8"));
 const sources = JSON.parse(await readFile(new URL("../curriculum/sources.json", import.meta.url), "utf8"));
@@ -14,8 +15,19 @@ class Element {
     this.listeners = {};
     this.text = "";
   }
-  append(...children) { this.children.push(...children); }
-  replaceChildren(...children) { this.children = children; this.text = ""; }
+  append(...children) {
+    for (const child of children) {
+      const node = typeof child === "string" ? document.createTextNode(child) : child;
+      node.parentNode = this;
+      this.children.push(node);
+    }
+  }
+  replaceChildren(...children) { this.textContent = ""; this.append(...children); }
+  before(node) {
+    const siblings = this.parentNode.children;
+    siblings.splice(siblings.indexOf(this), 0, node);
+  }
+  get valueAsNumber() { return Number(this.attributes.value); }
   setAttribute(key, value) { this.attributes[key] = value; }
   addEventListener(type, listener) { this.listeners[type] = listener; }
   focus() { globalThis.document.activeElement = this; }
@@ -35,12 +47,19 @@ function environment(t, elements, extra = {}) {
     activeElement: null,
     listeners: {},
     getElementById: (id) => elements[id],
-    createElement: (tag) => new Element(tag),
+    createElement(tag) {
+      const element = new Element(tag);
+      if (tag === "canvas") element.getContext = () => null;
+      return element;
+    },
+    createElementNS: (namespaceURI, tag) => Object.assign(new Element(tag), { namespaceURI }),
     createTextNode: (text) => Object.assign(new Element("#text"), { textContent: text }),
     addEventListener(type, listener) { this.listeners[type] = listener; },
   };
   const globals = {
     document,
+    window: new Element("window"),
+    MathMLElement: Element,
     fetch: async (url) => {
       const path = new URL(url).pathname;
       assert.ok(["/data/catalogue.json", "/data/sources.json"].includes(path), path);
@@ -58,6 +77,24 @@ function environment(t, elements, extra = {}) {
   }
   return document;
 }
+
+test("分数・総和・根号・上下の添字を MathML の構造で組む（DOM代替）", t => {
+  environment(t, {});
+  const display = equation("x = ", sum("i ≠ j"), frac(indexedPower("a", "i", "2"), root("32π")));
+  const [math] = nodes(display, n => n.tag === "math");
+  assert.equal(math.namespaceURI, "http://www.w3.org/1998/Math/MathML");
+  assert.equal(math.attributes.display, "block");
+  const [fraction] = nodes(math, n => n.tag === "mfrac");
+  assert.deepEqual(fraction.children.map(n => n.tag), ["msubsup", "msqrt"]);
+  assert.deepEqual(fraction.children[0].children.map(n => n.textContent), ["a", "i", "2"]);
+  assert.deepEqual(nodes(fraction, n => n.tag === "mn").map(n => n.textContent), ["2", "32"]);
+  assert.equal(nodes(math, n => n.tag === "munder")[0].textContent, "∑i≠j");
+});
+
+test("MathML 非対応時も分数と添字の範囲を表示する（DOM代替）", t => {
+  environment(t, {}, { MathMLElement: undefined });
+  assert.equal(equation("x = ", frac(sub("a", "n + 1"), root("32π"))).textContent, "x = (a_(n + 1))/(√(32π))");
+});
 
 test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本をきっかけにしたテーマ・空の結果を絞り込む（DOM代替）", async (t) => {
   const form = new Element("form");
@@ -79,6 +116,8 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   assert.deepEqual(nodes(results, (node) => node.tag === "h2").map((node) => node.textContent), ["数学（2件）", "物理（5件）", "化学（1件）", "生物（9件）", "宇宙・地球（2件）", "情報（1件）", "テクノロジー・産業（1件）"]);
   assert.equal(nodes(results, (node) => node.tag === "article").length, 21);
   assert.equal(nodes(results, (n) => n.tag === "a" && n.attributes.href?.startsWith("lesson.html?id=hs-bio-") && n.attributes.href.includes("#")).length, 31);
+  const folio = id => nodes(nodes(results, n => n.attributes.id === `unit-${id}`)[0], n => n.className === "folio")[0].textContent;
+  const rocketNumber = folio("adv-rocket-orbits");
   assert.deepEqual(nodes(results, (node) => node.className === "open-lesson").map((n) => n.attributes.href), [
     "lesson.html?id=adv-mandelbrot-julia",
     "lesson.html?id=adv-lorenz-attractor",
@@ -124,6 +163,7 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   form.listeners.input();
   assert.equal(nodes(results, (node) => node.tag === "article").length, 1);
   assert.match(results.textContent, /範囲は未定/);
+  assert.equal(folio("adv-rocket-orbits"), rocketNumber);
 
   form.values.field = "technology";
   form.values.query = "";
@@ -210,8 +250,10 @@ test("タンパク質合成は図なしでも巻き戻し・比較ができ、�
 
 test("ライフゲームは操作可能な格子と文字・数値の状態表示を持つ（DOM代替）", { timeout: 5000 }, async (t) => {
   const { main, doc } = await renderLesson(t, "adv-game-of-life");
-  assert.equal(doc.title, "ライフゲーム（セル・オートマトン） | 動かして振り返る 関心ノート");
+  assert.equal(doc.title, "ライフゲーム（セル・オートマトン） | yuto lab");
   assert.match(main.textContent, /B3\/S23/);
+  const [rule] = nodes(main, node => node.attributes.display === "block");
+  assert.deepEqual(nodes(rule, node => node.tag === "msub").map(node => node.textContent), ["st+1", "st"]);
   assert.match(main.textContent, /盤外は死亡/);
   const buttons = nodes(main, (node) => node.tag === "button");
   const cells = buttons.filter((button) => (button.className ?? "").includes("gol-cell"));
@@ -281,12 +323,8 @@ test("ライフゲームは自動開始せず、停止・手動送り・非表�
 
 async function renderLesson(t, id) {
   const main = new Element("main");
-  const rendered = Promise.withResolvers();
-  main.replaceChildren = (...children) => { main.children = children; rendered.resolve(); };
   const doc = environment(t, { "lesson-main": main }, { location: { search: `?id=${encodeURIComponent(id)}` } });
   await import(`../site/js/lesson-page.js?test=${encodeURIComponent(id)}`);
-  await rendered.promise;
-  await new Promise((resolve) => setImmediate(resolve));
   return { main, doc };
 }
 
@@ -294,7 +332,7 @@ test("削除した8教材と大学の項目の旧URLは見つからない表示�
   for (const id of ["es-math-fractions", "es-sci-energy", "es-sci-earth", "hs-phys-electric-field", "ms-chem-atoms-reactions", "ms-bio-heredity-ecosystem", "ms-tech-information", "ms-math-functions", "u-math-calculus", "u-phys-electromagnetism"]) {
     await t.test(id, async (t) => {
       const { main, doc } = await renderLesson(t, id);
-      assert.match(doc.title, /^見つかりません \| 動かして振り返る 関心ノート$/);
+      assert.match(doc.title, /^見つかりません \| yuto lab$/);
       assert.match(main.textContent, /テーマはありません/);
       assert.deepEqual(nodes(main, (node) => node.tag === "a").map((node) => node.attributes.href), ["./"]);
     });
@@ -306,7 +344,7 @@ test("図が準備中のテーマへの直リンクは、ノートを開いた�
     await t.test(id, async (t) => {
       const { main, doc } = await renderLesson(t, id);
       const unit = catalogue.units.find((u) => u.id === id);
-      assert.equal(doc.title, `${unit.name} | 動かして振り返る 関心ノート`);
+      assert.equal(doc.title, `${unit.name} | yuto lab`);
       assert.match(main.textContent, /このテーマの図・シミュレーションは準備中です。仮のシミュレーションは表示しません。/);
       assert.equal(nodes(main, (node) => node.className === "lesson-body").length, 0);
       const about = nodes(main, (node) => node.tag === "details");
@@ -325,6 +363,11 @@ test("図ありのテーマはノートを畳んで図を表示し、関連テ�
   const { main } = await renderLesson(t, "adv-lorenz-attractor");
   assert.equal(nodes(main, (node) => node.tag === "details")[0].attributes.open, undefined);
   assert.equal(nodes(main, (node) => node.className === "lesson-body").length, 1);
+  assert.match(main.textContent, /Canvasを利用できないため/);
+  assert.match(main.textContent, /現在の距離 0\.0010000/);
+  const equations = nodes(main, node => node.attributes.display === "block");
+  assert.deepEqual(equations.map(eq => nodes(eq, n => n.tag === "mfrac")[0].children.map(n => n.textContent)),
+    [["dx", "dt"], ["dy", "dt"], ["dz", "dt"]]);
   const related = nodes(main, (node) => node.className === "related-list")[0];
   assert.deepEqual(nodes(related, (node) => node.tag === "a").map((node) => [node.attributes.href, node.textContent]), [
     ["lesson.html?id=adv-double-pendulum", "二重振り子（カオス）"],

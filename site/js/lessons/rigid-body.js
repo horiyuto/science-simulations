@@ -1,4 +1,5 @@
 import { el } from "../ui.js";
+import { equation, frac, indexedPower, math, pow, prose, root, sub, sum } from "../math.js";
 import { bodyAxes, createRotation, DT } from "./rigid-body-model.js";
 import { drawBox } from "./rigid-body-view.js";
 
@@ -128,9 +129,13 @@ export function mount(container) {
     ctx ? canvas : text("p", "Canvas 2D を利用できません。以下の角速度・軸の方向と保存量で比較できます。"),
     text("p", "中央は箱に固定した主軸、左下は空間の基準軸。ドラッグまたは図にフォーカスして矢印キーで視点を変更できます。WebGLは不要です。"),
     stats, summary, text("h2", "3. 式で読み解く"),
-    text("p", "主軸は重心での慣性テンソルの固有方向。各軸からの距離を r⊥ とすると、主慣性モーメントは Iᵢ = ∫ r⊥² dm（kg·m²）。質量 m = 12 kg の一様な箱では I₁ = m(b² + c²)/12、I₂, I₃ は辺 a, b, c を巡回して求める。"),
-    text("p", "外力トルクがないと、空間系で角運動量 L は一定。物体系では Lᵢ = Iᵢωᵢ で、オイラー方程式 I₁ dω₁/dt = (I₂ − I₃)ω₂ω₃ が成り立つ。残りの2式は添字を 1 → 2 → 3 → 1 と入れ替える。T = Σ Iᵢωᵢ²/2 と |L| = √Σ(Iᵢωᵢ)² はともに保存される。"),
-    text("p", "摂動ゼロならどの主軸でも回り続ける。I₁ < I₂ < I₃ の中間軸だけは、小さな横向き成分が成長する。反転するのは空間の L ではなく箱の向き。初期方向との内積が +1 から −1 近くに変わるかに注目しよう。"));
+    prose("主軸は重心での慣性テンソルの固有方向。各軸からの距離を ", math(sub("r", "⊥")), " とすると、主慣性モーメント（kg·m²）は次の積分で定まる。右の式は質量 12 kg の一様な箱の例。"),
+    equation(sub("I", "i"), " = ∫", indexedPower("r", "⊥", "2"), " dm, ", sub("I", "1"), " = ", frac(["m(", pow("b", "2"), " + ", pow("c", "2"), ")"], "12")),
+    prose(math(sub("I", "2"), ", ", sub("I", "3")), " は辺 a, b, c を巡回して求める。外力トルクがないと、空間系で角運動量 L は一定。物体系では ", math(sub("L", "i"), " = ", sub("I", "i"), sub("ω", "i")), " で、次のオイラー方程式が成り立つ。"),
+    equation(sub("I", "1"), frac(["d", sub("ω", "1")], "dt"), " = (", sub("I", "2"), " − ", sub("I", "3"), ")", sub("ω", "2"), sub("ω", "3")),
+    prose("残りの2式は添字を ", math("1 → 2 → 3 → 1"), " と入れ替える。回転エネルギーと角運動量の大きさはともに保存される。"),
+    equation("T = ", frac("1", "2"), sum("i"), sub("I", "i"), indexedPower("ω", "i", "2"), ", |L| = ", root(sum("i"), pow(["(", sub("I", "i"), sub("ω", "i"), ")"], "2"))),
+    prose("摂動ゼロならどの主軸でも回り続ける。", math(sub("I", "1"), " < ", sub("I", "2"), " < ", sub("I", "3")), " の中間軸だけは、小さな横向き成分が成長する。反転するのは空間の L ではなく箱の向き。初期方向との内積が +1 から −1 近くに変わるかに注目しよう。"));
   container.append(section);
   reset();
 }

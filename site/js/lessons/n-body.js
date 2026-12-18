@@ -1,5 +1,6 @@
 import { advance, conserved, initialBodies, limits } from "../models/n-body.js";
 import { el } from "../ui.js";
+import { equation, frac, math, pow, prose, sub, sum } from "../math.js";
 import { orbitView } from "./orbit-view.js";
 
 export const notes = { limits: [
@@ -42,16 +43,20 @@ export function mount(container) {
   const values = dataTable("系全体の保存量", ["量", "初期値", "現在値", "変化の大きさ"]);
   let bodies, start, base, current, trail, count, dt, frame = null, last, carry, ended;
   const view = orbitView(canvas, () => trail);
+  const separation = () => [sub("r", "j"), " − ", sub("r", "i")];
   container.append(
     el("h2", { text: "1. 初速度を変えて比べる" }),
-    p("距離・質量・時間の基準を選び、重力定数 G = 1 とした無次元系です。表の位置・速度・時間・保存量もすべて無次元です。質点 i の加速度は aᵢ = G Σⱼ≠ᵢ mⱼ (rⱼ − rᵢ) / |rⱼ − rᵢ|³ です。"),
+    prose("距離・質量・時間の基準を選び、重力定数 ", math("G = 1"), " とした無次元系です。表の位置・速度・時間・保存量もすべて無次元です。質点 ", math("i"), " の加速度は、ほかの質点から受ける寄与の和です。"),
+    equation(sub("a", "i"), " = G", sum("j ≠ i"), frac([sub("m", "j"), "(", separation(), ")"], pow(["|", separation(), "|"], "3"))),
     p("円軌道では2体の距離は2、各質点の速さは0.5です。楕円軌道に切り替え、同じ位置から遅く出発すると2体がどう近づくか比べてください。条件や刻みを変えると時刻0に戻ります。"),
     el("div", { className: "filters" }, [example.label, timestep.label, play, pause, step, reset]), status,
     el("h2", { text: "2. 軌道を回して見る" }),
     el("p", { id: "orbit-help", text: "線は各質点の最近の軌跡、番号は表の質点に対応します。軸の交点は原点で、表示範囲は軌跡に合わせて変わります。図をドラッグ、または図にフォーカスして矢印キーで回転し、Homeキーで視点を戻せます。" }),
     view.available ? canvas : p("Canvas 2D を利用できません。下の表で位置と保存量を確認できます。"), camera, clock, coords.box,
     el("h2", { text: "3. 保存量を確かめる" }),
-    p("外力がないので、全運動量 P = Σmv、原点まわりの角運動量 L = Σr×mv、全エネルギー E（運動エネルギーと重力位置エネルギーの和）は理論上一定です。右端は現在値と初期値の差の大きさで、0に近いほどよく保存されています。"), values.box,
+    prose("外力がないので、全運動量 ", math("P"), "、原点まわりの角運動量 ", math("L"), "、全エネルギー ", math("E"), "（運動エネルギーと重力位置エネルギーの和）は理論上一定です。"),
+    equation("P = ", sum("i"), sub("m", "i"), sub("v", "i"), ", L = ", sum("i"), sub("r", "i"), " × ", sub("m", "i"), sub("v", "i")),
+    p("右端は現在値と初期値の差の大きさで、0に近いほどよく保存されています。"), values.box,
   );
   camera.disabled = !view.available;
   function render() {

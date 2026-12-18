@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "動かして振り返る 関心ノート：関心を持ったテーマのまとめと、3次元表示などの図・シミュレーション（開発中）",
+  "description": "yuto lab：関心を持ったテーマのまとめと、3次元表示などの図・シミュレーション（開発中）",
   "engines": {
     "node": ">=22"
   },
