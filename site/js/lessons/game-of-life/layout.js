@@ -1,4 +1,5 @@
 import { el } from "../../ui.js";
+import { equation, math, prose, sub } from "../../math.js";
 
 export function createGameLayout(container, rows, columns) {
   const section = el("section", { className: "game-of-life", "aria-labelledby": "gol-controls-title" });
@@ -7,10 +8,9 @@ export function createGameLayout(container, rows, columns) {
     el("p", {
       text: "セルはクリック、または矢印キーで移動してSpace・Enterで切り替えます。1世代ずつ進めるか再生でき、初期表示では再生しません。狭い画面では盤面を横にスクロールできます。",
     }),
-    el("p", {
-      className: "gol-rule",
-      text: "規則 B3/S23：死んだセルは生きた近傍が3個で誕生し、生きたセルは近傍が2個または3個なら生存します。近傍は上下左右と斜めの8セルです。盤外は死亡として数えます。",
-    }),
+    el("p", { className: "gol-rule", text: "規則 B3/S23：周りの8セルのうち、生きたセルが3個なら次の世代で生存、2個なら今の状態を保ち、それ以外は死亡です。上下左右と斜めを数え、盤外は死亡として扱います。" }),
+    prose("生きた近傍の数を ", math("N"), "、第 ", math("t"), " 世代の状態を ", math(sub("s", "t")), "（生存は1、死亡は0）とします。次の世代で生きている条件は、次のようにも書けます。"),
+    equation(sub("s", "t + 1"), " = 1 ⇔ N = 3 ∨ (N = 2 ∧ ", sub("s", "t"), " = 1)"),
   );
 
   const patternGroup = el("fieldset", { className: "gol-patterns" }, [

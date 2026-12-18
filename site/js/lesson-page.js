@@ -58,7 +58,7 @@ async function start() {
   try {
     const module = await entry.load();
     module.mount(body);
-    const limits = el("section", { className: "panel", "aria-labelledby": "limits-h" }, [el("h3", { id: "limits-h", text: "4. モデルの前提と限界" })]);
+    const limits = el("section", { className: "panel limits", "aria-labelledby": "limits-h" }, [el("h2", { id: "limits-h", text: "モデルの前提と限界" })]);
     const ul = el("ul");
     for (const text of module.notes?.limits ?? []) ul.append(el("li", { text }));
     limits.append(ul);
@@ -68,4 +68,4 @@ async function start() {
   }
 }
 
-start();
+await start();

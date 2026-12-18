@@ -1,4 +1,5 @@
 import { el } from "../ui.js";
+import { equation, frac, indexedPower, math, pow, prose, sub } from "../math.js";
 import { energy, gravity, initialStates, integrate, maxSteps, positions, ranges } from "../models/double-pendulum.js";
 
 const trailLimit = 300;
@@ -35,16 +36,28 @@ function createPlot() {
 
 const paragraph = text => el("p", { text });
 function equations() {
+  const m = i => sub("m", i);
+  const length = i => sub("ℓ", i);
+  const speed = i => sub("ω", i);
+  const acceleration = i => sub("α", i);
+  const angle = i => sub("θ", i);
+  const position = i => math("(", length(i), " sin ", angle(i), ", ", length(i), " cos ", angle(i), ")");
   return el("details", { className: "panel" }, [
     el("summary", { text: "3. 運動方程式とエネルギーを確かめる" }),
-    paragraph("上の棒を1、下の棒を2とする。どちらも鉛直下向きから右向きに測った絶対角 θᵢ で、第2角は棒同士の角度ではない。ωᵢ = dθᵢ/dt、αᵢ = dωᵢ/dt、M = m₁ + m₂、Δ = θ₁ − θ₂ とおく。計算では角度を rad に換算する。"),
-    paragraph("支点を原点、下向きを y 正とすると、第1質点の位置は (ℓ₁ sin θ₁, ℓ₁ cos θ₁)。第2質点の位置はこれに (ℓ₂ sin θ₂, ℓ₂ cos θ₂) を加えたもの。各位置の時間微分から運動エネルギー T を求め、支点の高さを基準に位置エネルギー V を定める。"),
-    paragraph("T = (M ℓ₁² ω₁² + m₂ ℓ₂² ω₂²)/2 + m₂ ℓ₁ ℓ₂ ω₁ ω₂ cos Δ"),
-    paragraph("V = −g (M ℓ₁ cos θ₁ + m₂ ℓ₂ cos θ₂)。摩擦がなければ E = T + V は各系で一定。表示する ΔE はその系の E(t) − E(0)。"),
-    paragraph("L = T − V を d(∂L/∂ωᵢ)/dt = ∂L/∂θᵢ に代入し、棒の長さなどの共通因子を除くと、次の2式を得る。"),
-    paragraph("M ℓ₁ α₁ + m₂ ℓ₂ cos Δ · α₂ = −M g sin θ₁ − m₂ ℓ₂ ω₂² sin Δ"),
-    paragraph("ℓ₁ cos Δ · α₁ + ℓ₂ α₂ = −g sin θ₂ + ℓ₁ ω₁² sin Δ"),
-    paragraph("この連立方程式を各状態で解き、AとBを互いの力を及ぼさない別々の系として積分する。行列式は ℓ₁ ℓ₂ (m₁ + m₂ sin² Δ) で、正の質量・長さならゼロにならない。"),
+    prose("上の棒を1、下の棒を2とする。どちらも鉛直下向きから右向きに測った絶対角 ", math(angle("i")), " で、第2角は棒同士の角度ではない。計算では角度を rad に換算する。"),
+    equation(speed("i"), " = ", frac(["d", angle("i")], "dt"), ", ", acceleration("i"), " = ", frac(["d", speed("i")], "dt")),
+    prose(math("M = ", m("1"), " + ", m("2")), "、", math("Δ = ", angle("1"), " − ", angle("2")), " とおく。支点を原点、下向きを y 正とすると、第1質点の位置は ", position("1"), "。第2質点の位置はこれに ", position("2"), " を加えたもの。各位置の時間微分から運動エネルギーを求め、支点の高さを基準に位置エネルギーを定める。"),
+    equation("T = ", frac(["M", indexedPower("ℓ", "1", "2"), indexedPower("ω", "1", "2"), " + ", m("2"), indexedPower("ℓ", "2", "2"), indexedPower("ω", "2", "2")], "2"),
+      " + ", m("2"), length("1"), length("2"), speed("1"), speed("2"), " cos Δ"),
+    equation("V = −g(M", length("1"), " cos ", angle("1"), " + ", m("2"), length("2"), " cos ", angle("2"), ")"),
+    prose("摩擦がなければ ", math("E = T + V"), " は各系で一定。表示する ", math("ΔE"), " はその系の ", math("E(t) − E(0)"), "。"),
+    prose(math("L = T − V"), " を次の式に代入し、棒の長さなどの共通因子を除くと、下の2式を得る。"),
+    equation(frac("d", "dt"), "(", frac("∂L", ["∂", speed("i")]), ") = ", frac("∂L", ["∂", angle("i")])),
+    equation("M", length("1"), acceleration("1"), " + ", m("2"), length("2"), " cos Δ · ", acceleration("2"),
+      " = −Mg sin ", angle("1"), " − ", m("2"), length("2"), indexedPower("ω", "2", "2"), " sin Δ"),
+    equation(length("1"), " cos Δ · ", acceleration("1"), " + ", length("2"), acceleration("2"),
+      " = −g sin ", angle("2"), " + ", length("1"), indexedPower("ω", "1", "2"), " sin Δ"),
+    prose("この連立方程式を各状態で解き、AとBを互いの力を及ぼさない別々の系として積分する。行列式は ", math(length("1"), length("2"), "(", m("1"), " + ", m("2"), pow("sin", "2"), " Δ)"), " で、正の質量・長さならゼロにならない。"),
   ]);
 }
 

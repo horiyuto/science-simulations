@@ -1,5 +1,6 @@
 import { DEFAULTS, createRun, ranges } from "../models/lorenz.js";
 import { el } from "../ui.js";
+import { equation, frac, math, prose } from "../math.js";
 import { drawDistance, drawOrbit } from "./lorenz-plot.js";
 
 const FRAME_STEPS = 8;
@@ -30,23 +31,26 @@ export function mount(container) {
   const angle = paragraph(""), coords = paragraph(""), separation = paragraph("");
   container.append(
     el("section", { className: "panel" }, [
-      el("h3", { text: "1. 同じ式で、少し違う場所から出発する" }),
-      paragraph("dx/dt = σ(y − x)、dy/dt = x(ρ − z) − y、dz/dt = xy − βz"),
-      paragraph("標準設定は σ=10、ρ=28、β=8/3。軌道Aは (1, 1, 1) から、Bは x だけ 0.001 大きい位置から出発します。初めは重なって見える2点が、いつ、どのくらい離れるか予想してみましょう。"),
+      el("h2", { text: "1. 同じ式で、少し違う場所から出発する" }),
+      equation(frac("dx", "dt"), " = σ(y − x)"),
+      equation(frac("dy", "dt"), " = x(ρ − z) − y"),
+      equation(frac("dz", "dt"), " = xy − βz"),
+      prose("標準設定は ", math("σ = 10"), "、", math("ρ = 28"), "、", math("β = ", frac("8", "3")),
+        "。軌道Aは (1, 1, 1) から、Bは ", math("x"), " だけ 0.001 大きい位置から出発します。初めは重なって見える2点が、いつ、どのくらい離れるか予想してみましょう。"),
     ]),
     el("section", { className: "panel" }, [
-      el("h3", { text: "2. 計算条件を選ぶ" }),
-      paragraph("変更後は「入力値で初期化」を押してください。どちらの軌道も t=0 から Δt ずつ進み、t=N×Δt で停止します。"),
+      el("h2", { text: "2. 計算条件を選ぶ" }),
+      prose("変更後は「入力値で初期化」を押してください。どちらの軌道も ", math("t = 0"), " から ", math("Δt"), " ずつ進み、", math("t = N × Δt"), " で停止します。"),
       fields, el("div", { className: "lorenz-actions" }, [apply, play, pause, step]), error, status,
     ]),
     el("section", { className: "panel lorenz-plots" }, [
-      el("h3", { text: "3. 軌道と距離を読む" }),
+      el("h2", { text: "3. 軌道と距離を読む" }),
       el("p", { id: "lorenz-help", text: "実線・丸がA、破線・四角がBの現在点です。原点から正の x・y・z 軸を引き、奥行きによる遠近を付けずに正射影しています。図をドラッグするか、Tabで図に移動して矢印キーで回転してください。" }),
       orbit, angle, viewReset, coords,
-      el("h4", { text: "時刻 t と2点間の距離" }),
+      el("h3", { text: "時刻 t と2点間の距離" }),
       paragraph("横軸は開始から終了までの時間、縦軸は3次元空間での直線距離です。縦軸と軌道図の縮尺は自動で広がります。投影上で軌道が交差しても、同じ座標とは限りません。"),
       distancePlot, separation,
-      paragraph("ρ を 0.5 にして標準設定と比べると、軌道の形や距離の変化はどう違いますか？"),
+      prose(math("ρ"), " を 0.5 にして標準設定と比べると、軌道の形や距離の変化はどう違いますか？"),
     ]),
   );
   if (!orbit.getContext("2d")) orbit.before(paragraph("Canvasを利用できないため、図の代わりに下の数値を確認してください。"));

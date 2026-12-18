@@ -1,6 +1,7 @@
 import { filterUnits, loadCatalogueData } from "./catalogue.js";
 import { lessonRoute } from "./lessons/registry.js";
-import { badges, el, unitDetails } from "./ui.js";
+import { createRun, DEFAULTS } from "./models/lorenz.js";
+import { el, unitDetails } from "./ui.js";
 
 const form = document.getElementById("filters");
 const results = document.getElementById("results");
@@ -15,20 +16,35 @@ function fillSelect(select, items) {
   for (const item of items) select.append(el("option", { value: item.id, text: item.name }));
 }
 
-function card(catalogue, sources, unit) {
-  const article = el("article", { className: `unit-card status-${unit.lesson.status}`, id: `unit-${unit.id}` });
-  article.append(el("h3", { text: unit.name }));
-  article.append(badges(catalogue, unit));
-  article.append(el("p", { text: unit.purpose }));
-  if (unit.lesson.status === "implemented") {
-    article.append(el("p", {}, [el("a", { className: "open-lesson", href: lessonRoute(unit.id), text: `図を開く：${unit.name}` })]));
+// 口絵は既存モデルの過渡期を除いた軌道を、一度だけ投影する。
+function drawFrontispiece() {
+  const run = createRun({ ...DEFAULTS, steps: 4000 });
+  const points = [];
+  while (!run.done) {
+    run.step();
+    if (run.time <= 8) continue;
+    const [x, y, z] = run.a;
+    points.push(`${((x + y) * 0.75).toFixed(2)},${(-z).toFixed(2)}`);
+  }
+  document.getElementById("trajectory").setAttribute("d", `M${points.join(" ")}`);
+}
+
+function topic(catalogue, sources, unit, number) {
+  const article = el("article", { className: "topic", id: `unit-${unit.id}` });
+  const title = el("h3", {}, [el("span", { className: "folio", text: String(number).padStart(2, "0") })]);
+  const href = linkFor(unit);
+  if (href) {
+    title.append(el("a", { className: "open-lesson", href }, [
+      el("span", { className: "visually-hidden", text: "図を開く：" }), document.createTextNode(unit.name),
+    ]));
   } else {
-    article.append(el("p", { className: "planned-note", text: "準備中：図・シミュレーションのページはまだありません。" }));
+    title.append(el("span", { text: unit.name }), el("small", { className: "planned-note", text: "図は準備中" }));
   }
   const details = el("details");
-  details.append(el("summary", { text: "詳しく（きっかけ・まとめ・出典）" }));
+  details.append(el("summary", { text: "ノート", "aria-label": `${unit.name}のノート` }));
+  if (!href) details.append(el("p", { className: "planned-note", text: "準備中：図・シミュレーションのページはまだありません。" }));
   details.append(unitDetails(catalogue, sources, unit, linkFor));
-  article.append(details);
+  article.append(title, details);
   return article;
 }
 
@@ -48,19 +64,22 @@ function render(data) {
     results.append(el("p", { className: "empty", text: "条件に合うテーマはありません。絞り込みを変えるか、「条件をクリア」を押してください。" }));
     return;
   }
+  let number = 0;
+  const visible = new Set(units);
   for (const field of catalogue.fields) {
-    const inField = units.filter((u) => u.field === field.id);
+    const inField = catalogue.units.filter(u => u.field === field.id)
+      .map(unit => ({ unit, number: ++number }))
+      .filter(item => visible.has(item.unit));
     if (inField.length === 0) continue;
     const section = el("section", { className: "field-section", "aria-labelledby": `field-${field.id}` });
-    section.append(el("h2", { id: `field-${field.id}`, text: `${field.name}（${inField.length}件）` }));
-    const list = el("div", { className: "unit-grid" });
-    for (const unit of inField) list.append(card(catalogue, sources, unit));
-    section.append(list);
+    section.append(el("h2", { id: `field-${field.id}`, text: field.name }, [el("small", { text: `（${inField.length}件）` })]));
+    for (const item of inField) section.append(topic(catalogue, sources, item.unit, item.number));
     results.append(section);
   }
 }
 
 try {
+  drawFrontispiece();
   const data = await loadCatalogueData(document.baseURI);
   fillSelect(form.elements.field, data.catalogue.fields);
   status.textContent = "";

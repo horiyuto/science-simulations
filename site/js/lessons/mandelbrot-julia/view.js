@@ -1,4 +1,5 @@
 import { computeEscapeRows, MAX_ITERATIONS } from "../../models/mandelbrot-julia.js";
+import { equation, indexedPower, math, prose, sub } from "../../math.js";
 
 const WIDTH = 480;
 const HEIGHT = 320;
@@ -57,9 +58,8 @@ export function mount(container) {
   let selectingParameter = false;
 
   const heading = element("h2", { text: "フラクタルを操作してみる" });
-  const intro = element("p", {
-    text: "複素平面の各点で z₀=0（マンデルブロ）または画素の座標 z₀（ジュリア）から zₙ₊₁=zₙ²+c を反復します。",
-  });
+  const intro = prose("マンデルブロ集合では ", math(sub("z", "0"), " = 0"), " として、画素の座標を ", math("c"),
+    " にします。ジュリア集合では ", math("c"), " を固定し、画素の座標を初期値 ", math(sub("z", "0")), " として、次の計算を繰り返します。");
   const controls = element("section", { className: "fractal-controls panel", "aria-label": "表示と計算の設定" });
   const display = element("section", { className: "fractal-display panel", "aria-label": "フラクタル図" });
   const layout = element("div", { className: "fractal-layout" }, [controls, display]);
@@ -83,11 +83,9 @@ export function mount(container) {
     "aria-label": "複素平面上のフラクタル。矢印キーで移動、プラスとマイナスで拡大縮小できます。",
     "aria-describedby": "fractal-summary fractal-legend",
   });
-  const legend = element("p", {
-    id: "fractal-legend",
-    className: "fractal-legend",
-    text: "色の意味：暗い領域は設定した最大反復数まで |z|>2 にならなかった点、色付きの領域は脱出した点です。色の明暗は脱出までの反復回数（濃い色ほど少ない回数）を表します。",
-  });
+  const legend = element("p", { id: "fractal-legend", className: "fractal-legend" }, [
+    "色の意味：暗い領域は設定した最大反復数まで ", math("|z| > 2"), " にならなかった点、色付きの領域は脱出した点です。色の明暗は脱出までの反復回数（濃い色ほど少ない回数）を表します。",
+  ]);
 
   function labeled(label, control) {
     return element("label", {}, [document.createTextNode(label), control]);
@@ -112,7 +110,7 @@ export function mount(container) {
   const moveDown = element("button", { type: "button", text: "下へ移動", "aria-label": "表示を下へ移動" });
   pan.append(moveUp, moveLeft, moveRight, moveDown);
   const fieldset = element("fieldset", {}, [
-    element("legend", { text: "ジュリア集合の定数 c = a + bi" }),
+    element("legend", {}, ["ジュリア集合の定数 ", math("c = a + bi")]),
     labeled("実部 a（有限値）", real),
     labeled("虚部 b（有限値）", imag),
   ]);
@@ -128,7 +126,7 @@ export function mount(container) {
     error,
   );
   display.append(canvas, legend, summary, cSummary);
-  container.append(heading, intro, layout);
+  container.append(heading, intro, equation(sub("z", "n + 1"), " = ", indexedPower("z", "n", "2"), " + c"), layout);
 
   let context;
   try {
@@ -368,7 +366,7 @@ export function mount(container) {
 export const notes = {
   limits: [
     "これは複素数の反復写像を描く数学モデルで、現実の物理量や物理現象を示すものではありません。",
-    "マンデルブロ集合では画素の複素数を c、z₀=0 とし、ジュリア集合では画素を z₀、入力した固定値を c として zₙ₊₁=zₙ²+c を計算します。各更新後に |z|>2 なら脱出と判定します。",
+    "各更新後に複素数 z の絶対値が 2 を超えたら、脱出と判定します。",
     "暗い色は最大反復数まで脱出しなかった点、色付きの明暗は脱出までの反復回数を表します。最大反復数内で脱出しない点が、数学的に必ず集合に属することを有限計算だけで証明するわけではありません。",
     "図は480×320画素（153,600点）で、1回の描画を2行ずつ分けて計算し、最大反復数は500回です。表示範囲は縦幅16から10⁻¹²までに制限しています。",
     "JavaScriptの倍精度有限精度では、丸め誤差により非常に深い拡大の細部を正確に表せません。隣接する座標が同じ浮動小数点数に丸められることもあり、10⁻¹²は保証された精度ではなく、この教材の表示上限です。",

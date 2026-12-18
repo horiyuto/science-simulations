@@ -11,20 +11,30 @@
 </head>
 <body>
   <a class="skip-link" href="#results">一覧へ移動</a>
-  <header class="site-header">
-    <p class="site-name">動かして振り返る 関心ノート</p>
-  </header>
   <main id="main">
-    <h1>テーマ一覧</h1>
-    <p class="lead">関心を持ったことを調べてまとめ、3次元の図やシミュレーションで見て振り返るためのノートです。理系に限らず、本やニュースで知った技術・産業の話題も扱います。<strong>分野の網羅や、教科書・講義の代わりを目指すものではありません。</strong>テーマ名や分類はこのノートが独自にまとめたもので、公式の単元名・講義名ではありません。</p>
-    <p class="panel">操作できる図・シミュレーションは、マンデルブロ集合とジュリア集合、ライフゲーム、ローレンツアトラクタ、二重振り子、重力多体問題、剛体の回転、水素原子の電子軌道、膜の振動、反応拡散系、イジング模型の10件です。「図・シミュレーション」で「あり」を選ぶと見つかります。2026年12月に、学校・大学の学習内容に沿った一覧から、関心を持ったテーマを集めるノートに切り替えました。</p>
+    <header class="cover">
+      <div>
+        <h1><small>動かして振り返る</small> 関心ノート</h1>
+        <p>本を読んで、ふと気になったこと。<br>調べたことを、手で動かせる図とともに。</p>
+      </div>
+      <a class="frontispiece" href="lesson.html?id=adv-lorenz-attractor">
+        <svg viewBox="-31 -46 62 41" aria-hidden="true">
+          <path id="trajectory" fill="none" stroke="currentColor" stroke-width=".11" />
+        </svg>
+        <span>口絵　ローレンツアトラクタ</span>
+      </a>
+    </header>
+    <div class="contents-heading">
+      <h2>目次</h2>
+      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+    </div>
     <form id="filters" class="filters" aria-label="絞り込み">
       <div class="filter">
         <label for="f-field">分野</label>
         <select id="f-field" name="field"><option value="all">すべて</option></select>
       </div>
       <div class="filter">
-        <label for="f-status">図・シミュレーション</label>
+        <label for="f-status">動かせる図</label>
         <select id="f-status" name="status">
           <option value="all">すべて</option>
           <option value="implemented">あり</option>
@@ -33,15 +43,14 @@
       </div>
       <div class="filter filter-query">
         <label for="f-query">キーワード</label>
-        <input id="f-query" name="query" type="search" autocomplete="off">
+        <input id="f-query" name="query" type="search" autocomplete="off" placeholder="テーマ・本の名前・要点">
       </div>
       <div class="filter filter-actions">
         <button type="reset">条件をクリア</button>
       </div>
     </form>
     <p id="load-status" role="status">読み込み中…</p>
-    <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
-    <div id="results"></div>
+    <div id="results" tabindex="-1"></div>
   </main>
   <footer class="site-footer">
     <p>図やシミュレーションは学習・振り返り用のモデルです。入力内容は保存・送信しません。</p>

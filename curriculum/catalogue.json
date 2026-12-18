@@ -170,7 +170,7 @@
       "recorded_on": "2026-11-28",
       "summary": [],
       "related": [],
-      "simulation_idea": "1s・2s・2p_z の確率密度を格子点で表示し、回転できる立体図と固定断面、代表点の数値を比べる。",
+      "simulation_idea": "1s・2s・2p（z 方向）の確率密度を格子点で表示し、回転できる立体図と固定断面、代表点の数値を比べる。",
       "sources": [],
       "source_status": "no_source",
       "lesson": {
