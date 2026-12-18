@@ -213,6 +213,33 @@ details.panel { padding-block: 0.65rem; margin-block: 1.4rem; border-block: 1px 
 .lorenz-plots canvas { display: block; width: 100%; max-width: 45rem; height: auto; background: white; border: 1px solid var(--border); border-radius: 0.4rem; }
 .lorenz-plots canvas[tabindex] { touch-action: none; cursor: grab; }
 .lorenz-plots canvas[tabindex]:active { cursor: grabbing; }
+.ac-layout { display: grid; grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.ac-layout .panel { margin: 0; }
+.ac-controls { display: grid; gap: 0.75rem; }
+.ac-controls label, .ac-controls fieldset { display: grid; gap: 0.2rem; }
+.ac-controls fieldset { min-width: 0; border: 1px solid var(--border); border-radius: 0.3rem; padding: 0.6rem; }
+.ac-controls input, .ac-controls select { min-width: 0; width: 100%; }
+.ac-controls input[type="range"] { padding: 0; }
+.ac-controls .ac-check { display: flex; align-items: center; gap: 0.5rem; }
+.ac-controls .ac-check input { width: auto; min-height: auto; }
+.ac-series, .ac-note, .ac-status { margin: 0; overflow-wrap: anywhere; }
+.ac-note, .ac-status { color: var(--muted); font-size: 0.92rem; }
+.ac-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.ac-plane { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border: 1px solid var(--border); background: #2b3038; cursor: crosshair; }
+.ac-display p { margin: 0.6rem 0 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ac-display p:empty { display: none; }
+.ac-coefficients { margin-top: 0.8rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ac-coefficients caption { text-align: left; font-weight: bold; padding-bottom: 0.3rem; }
+.ac-coefficients :is(th, td) { padding: 0.2rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+.ac-surface { display: block; width: 100%; max-width: 40rem; height: auto; aspect-ratio: 16 / 11; margin: 0.8rem 0 0.5rem; border-radius: 0.4rem; background: #161b22; touch-action: none; cursor: grab; }
+.ac-surface:active { cursor: grabbing; }
+.ac-plane[hidden], .ac-surface[hidden] { display: none; }
+.ac-angle { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ac-surface-message { max-width: 82ch; }
+#ac-surface-info { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 48rem) {
+  .ac-layout { grid-template-columns: minmax(0, 1fr); }
+}
 
 .protein {
   border: 1px solid var(--border); border-radius: 1rem; overflow: hidden;

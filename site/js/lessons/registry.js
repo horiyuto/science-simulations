@@ -43,6 +43,10 @@ export const lessonRegistry = Object.freeze({
     modulePath: "./mandelbrot-julia/view.js",
     load: () => import("./mandelbrot-julia/view.js"),
   },
+  "analytic-continuation": {
+    modulePath: "./analytic-continuation/view.js",
+    load: () => import("./analytic-continuation/view.js"),
+  },
 });
 
 export function lessonRoute(unitId) {

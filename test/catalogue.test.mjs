@@ -12,7 +12,7 @@ const registryIds = Object.keys(lessonRegistry);
 const clone = (x) => structuredClone(x);
 const check = (cat, ids = registryIds) => validateCatalogue({ catalogue: cat, sources, registryIds: ids });
 
-const IMPLEMENTED = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model"];
+const IMPLEMENTED = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model", "analytic-continuation"];
 // 2026年12月18日の所有者の依頼で、関心テーマとして追加した生物のテーマ。
 const HIGH_SCHOOL_BIOLOGY = ["hs-bio-life", "hs-bio-regulation", "hs-bio-diversity", "hs-bio-evolution", "hs-bio-metabolism", "hs-bio-expression", "hs-bio-response", "hs-bio-ecology"];
 const BIOLOGY = ["protein-synthesis", ...HIGH_SCHOOL_BIOLOGY];
@@ -25,7 +25,7 @@ test("テーマ一覧は検査をすべて通る", () => {
 
 test("学校・大学の段階と項目を出さず、分野だけで分類する", () => {
   for (const key of ["stages", "name_kinds", "institution_levels"]) assert.equal(catalogue[key], undefined, key);
-  assert.equal(catalogue.units.length, 21);
+  assert.equal(catalogue.units.length, 22);
   for (const unit of catalogue.units) {
     if (!HIGH_SCHOOL_BIOLOGY.includes(unit.id)) assert.doesNotMatch(unit.id, /^(es|ms|hs|u)-/);
     for (const key of ["stage", "institution", "prerequisites", "name_kind", "official_unit_name", "grade_note"]) {
@@ -161,7 +161,7 @@ test("図ありのテーマは登録・ルート・ファイルが一致する",
   }
 });
 
-test("図ありの19件だけが登録され、削除した8教材・大学の項目は検索でも登録でも見つからない", () => {
+test("図ありの20件だけが登録され、削除した8教材・大学の項目は検索でも登録でも見つからない", () => {
   assert.deepEqual([...registryIds].sort(), [...IMPLEMENTED, ...BIOLOGY].sort());
   for (const id of [...IMPLEMENTED, ...BIOLOGY]) assert.deepEqual(findUnit(catalogue, id).lesson, { status: "implemented", route: lessonRoute(id) });
   assert.ok(catalogue.units.filter((u) => !registryIds.includes(u.id)).every((u) => u.lesson.status === "planned" && u.lesson.route === undefined));
@@ -206,7 +206,7 @@ test("検査は空のページ登録でも、図の有無・ルート・準備�
 test("絞り込み：分野・図の有無・キーワード（きっかけ・まとめを含む）と空の結果", () => {
   const units = catalogue.units;
   assert.equal(filterUnits(units).length, units.length);
-  assert.deepEqual(filterUnits(units, { field: "math" }).map((u) => u.id), ["adv-mandelbrot-julia", "adv-lorenz-attractor"]);
+  assert.deepEqual(filterUnits(units, { field: "math" }).map((u) => u.id), ["adv-mandelbrot-julia", "adv-lorenz-attractor", "analytic-continuation"]);
   assert.deepEqual(filterUnits(units, { field: "information" }).map((u) => u.id), ["adv-game-of-life"]);
   assert.deepEqual(filterUnits(units, { field: "technology" }).map((u) => u.id), ["ai-datacenter"]);
   assert.deepEqual(filterUnits(units, { status: "implemented" }).map((u) => u.id), [...IMPLEMENTED, ...BIOLOGY]);

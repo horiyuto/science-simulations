@@ -111,16 +111,17 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   });
   await import("../site/js/map-page.js");
   assert.equal(status.textContent, "");
-  assert.equal(count.textContent, "21件中 21件を表示（うち図あり 19件）。");
+  assert.equal(count.textContent, "22件中 22件を表示（うち図あり 20件）。");
   assert.deepEqual(form.elements.field.children.map((option) => option.attributes.value), ["math", "physics", "chemistry", "biology", "earth_space", "information", "technology"]);
-  assert.deepEqual(nodes(results, (node) => node.tag === "h2").map((node) => node.textContent), ["数学（2件）", "物理（5件）", "化学（1件）", "生物（9件）", "宇宙・地球（2件）", "情報（1件）", "テクノロジー・産業（1件）"]);
-  assert.equal(nodes(results, (node) => node.tag === "article").length, 21);
+  assert.deepEqual(nodes(results, (node) => node.tag === "h2").map((node) => node.textContent), ["数学（3件）", "物理（5件）", "化学（1件）", "生物（9件）", "宇宙・地球（2件）", "情報（1件）", "テクノロジー・産業（1件）"]);
+  assert.equal(nodes(results, (node) => node.tag === "article").length, 22);
   assert.equal(nodes(results, (n) => n.tag === "a" && n.attributes.href?.startsWith("lesson.html?id=hs-bio-") && n.attributes.href.includes("#")).length, 31);
   const folio = id => nodes(nodes(results, n => n.attributes.id === `unit-${id}`)[0], n => n.className === "folio")[0].textContent;
   const rocketNumber = folio("adv-rocket-orbits");
   assert.deepEqual(nodes(results, (node) => node.className === "open-lesson").map((n) => n.attributes.href), [
     "lesson.html?id=adv-mandelbrot-julia",
     "lesson.html?id=adv-lorenz-attractor",
+    "lesson.html?id=analytic-continuation",
     "lesson.html?id=adv-double-pendulum",
     "lesson.html?id=adv-rigid-body-rotation",
     "lesson.html?id=adv-hydrogen-orbitals",
@@ -143,11 +144,12 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
 
   form.values.status = "implemented";
   form.listeners.input();
-  assert.equal(count.textContent, "21件中 19件を表示（うち図あり 19件）。");
-  assert.equal(nodes(results, (node) => node.tag === "article").length, 19);
+  assert.equal(count.textContent, "22件中 20件を表示（うち図あり 20件）。");
+  assert.equal(nodes(results, (node) => node.tag === "article").length, 20);
   assert.match(results.textContent, /図を開く：マンデルブロ集合とジュリア集合/);
   assert.match(results.textContent, /図を開く：ライフゲーム（セル・オートマトン）/);
   assert.match(results.textContent, /図を開く：ローレンツアトラクタ（カオス）/);
+  assert.match(results.textContent, /図を開く：解析接続（べき級数をつないで関数を延ばす）/);
   assert.match(results.textContent, /図を開く：二重振り子（カオス）/);
   assert.match(results.textContent, /図を開く：重力多体問題（星や惑星の軌道）/);
   assert.match(results.textContent, /図を開く：剛体の回転（テニスラケットの定理）/);
@@ -357,6 +359,96 @@ test("図が準備中のテーマへの直リンクは、ノートを開いた�
       }
     });
   }
+});
+
+test("解析接続は円をつなぐ操作と、一周で変わる値を文字・数値で示す（DOM代替）", { timeout: 5000 }, async (t) => {
+  const { main, doc } = await renderLesson(t, "analytic-continuation");
+  assert.equal(doc.title, "解析接続（べき級数をつないで関数を延ばす） | yuto lab");
+  const headings = nodes(main, (node) => node.tag === "h2" || node.tag === "h3").map((node) => node.textContent);
+  for (const heading of ["1. べき級数は「円の中」でしか使えない", "2. 円をつないで関数を延ばす", "3. 一周すると値が変わる？（多価関数とリーマン面）", "確かめる問い", "モデルの前提と限界"]) {
+    assert.ok(headings.includes(heading), heading);
+  }
+  assert.match(main.textContent, /Canvas 2D を利用できないため、図は表示できません/);
+  const byId = (id) => nodes(main, (node) => node.attributes?.id === id)[0];
+  const buttons = nodes(main, (node) => node.tag === "button");
+  const button = (text) => buttons.find((node) => node.textContent === text);
+  const [plane] = nodes(main, (node) => node.tag === "canvas");
+  const chainInfo = byId("ac-chain");
+  assert.match(chainInfo.textContent, /円の数 1（最大 24）/);
+  assert.equal(button("1つ戻る").disabled, true);
+  assert.match(main.textContent, /一価なので/);
+
+  plane.listeners.keydown({ key: "Enter", preventDefault() {} });
+  assert.match(chainInfo.textContent, /円の数 2/);
+  plane.listeners.keydown({ key: "Backspace", preventDefault() {} });
+  assert.match(chainInfo.textContent, /円の数 1/);
+
+  const example = byId("ac-example");
+  example.value = "log";
+  example.listeners.change();
+  for (let i = 0; i < 8; i += 1) button("反時計回りに 45°").listeners.click();
+  assert.match(chainInfo.textContent, /円の数 9/);
+  assert.match(main.textContent, /最新の円の級数では 0\.0000 \+ 6\.2832i。差 0\.0000 \+ 6\.2832i（= 2πi）/);
+  assert.match(main.textContent, /z = 0（分岐点） のまわり \+360°（1 周）/);
+  assert.match(main.textContent, /円1と円9（差 0\.0000 \+ 6\.2832i（= 2πi））/);
+  assert.match(byId("ac-probe").textContent, /円1・2・3の級数では f\(z\) = 0\.0000 \+ 0\.7854i、円9の級数では f\(z\) = 0\.0000 \+ 7\.0686i/);
+  assert.match(byId("ac-surface-info").textContent, /高さ＝Im log z.*最新の円（円9）の中心 1\.000 \+ 0\.000i の高さ 6\.283/);
+  button("1つ戻る").listeners.click();
+  assert.match(chainInfo.textContent, /円の数 8/);
+
+  const re = byId("ac-cursor-re");
+  const im = byId("ac-cursor-im");
+  re.value = "5";
+  im.value = "5";
+  button("十字の点を新しい中心にする").listeners.click();
+  assert.match(main.textContent, /最新の円の外の点です/);
+  re.value = "";
+  re.listeners.change();
+  assert.match(main.textContent, /有限の数値を入力してください/);
+  assert.equal(re.value, "5");
+  re.value = "5000";
+  re.listeners.change();
+  assert.match(main.textContent, /−1000〜1000 の範囲で入力してください/);
+  assert.equal(re.value, "5");
+  re.value = "1000";
+  re.listeners.change();
+  plane.listeners.keydown({ key: "ArrowRight", preventDefault() {} });
+  assert.match(main.textContent, /−1000〜1000 の範囲で動かしてください/);
+  assert.equal(re.value, "1000");
+  re.value = "5";
+  re.listeners.change();
+
+  const mode = byId("ac-mode");
+  const terms = byId("ac-terms");
+  assert.equal(terms.disabled, true);
+  mode.value = "partial";
+  mode.listeners.change();
+  assert.equal(terms.disabled, false);
+  terms.value = "80";
+  terms.listeners.input();
+  assert.match(byId("ac-probe").textContent, /最新の円（円8）の最初の 80 項の和 S = .*1 以上なので、項を増やしても収束しません/);
+
+  button("√z で原点のまわりを 2 周する").listeners.click();
+  assert.match(chainInfo.textContent, /円の数 17/);
+  assert.match(main.textContent, /最初の円の級数では 1\.0000 \+ 0\.0000i、最新の円の級数では 1\.0000 \+ 0\.0000i。差は 0（一致）/);
+  assert.match(main.textContent, /\+720°（2 周）/);
+  assert.match(byId("ac-surface-info").textContent, /高さ＝Re √z/);
+
+  // log z で中心を (999, 999) まで延ばし、45° を 2 回進めると、次の行き先 (−1412.8, 0) は十字の範囲の外になる。
+  example.value = "log";
+  example.listeners.change();
+  for (const [x, y] of [[1.9, 0], [3.61, 0], [6.859, 0], [13.03, 0], [24.76, 0], [47.05, 0], [89.39, 0], [169.8, 0], [322.7, 0], [613.1, 0], [1000, 400], [999, 999]]) {
+    re.value = String(x);
+    im.value = String(y);
+    button("十字の点を新しい中心にする").listeners.click();
+  }
+  assert.match(chainInfo.textContent, /円の数 13/);
+  button("反時計回りに 45°").listeners.click();
+  assert.deepEqual([re.value, im.value], ["-999", "999"]);
+  button("反時計回りに 45°").listeners.click();
+  assert.match(chainInfo.textContent, /円の数 15/);
+  assert.match(main.textContent, /次の一歩の行き先は十字の範囲（実部・虚部とも −1000〜1000）の外なので、十字は動かしていません/);
+  assert.deepEqual([re.value, im.value], ["-999", "999"]);
 });
 
 test("図ありのテーマはノートを畳んで図を表示し、関連テーマへリンクする（DOM代替）", { timeout: 5000 }, async (t) => {
