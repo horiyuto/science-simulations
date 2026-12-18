@@ -1,6 +1,5 @@
 import { filterUnits, loadCatalogueData } from "./catalogue.js";
 import { lessonRoute } from "./lessons/registry.js";
-import { createRun, DEFAULTS } from "./models/lorenz.js";
 import { el, unitDetails } from "./ui.js";
 
 const form = document.getElementById("filters");
@@ -14,19 +13,6 @@ function linkFor(unit) {
 
 function fillSelect(select, items) {
   for (const item of items) select.append(el("option", { value: item.id, text: item.name }));
-}
-
-// 口絵は既存モデルの過渡期を除いた軌道を、一度だけ投影する。
-function drawFrontispiece() {
-  const run = createRun({ ...DEFAULTS, steps: 4000 });
-  const points = [];
-  while (!run.done) {
-    run.step();
-    if (run.time <= 8) continue;
-    const [x, y, z] = run.a;
-    points.push(`${((x + y) * 0.75).toFixed(2)},${(-z).toFixed(2)}`);
-  }
-  document.getElementById("trajectory").setAttribute("d", `M${points.join(" ")}`);
 }
 
 function topic(catalogue, sources, unit, number) {
@@ -79,7 +65,6 @@ function render(data) {
 }
 
 try {
-  drawFrontispiece();
   const data = await loadCatalogueData(document.baseURI);
   fillSelect(form.elements.field, data.catalogue.fields);
   status.textContent = "";

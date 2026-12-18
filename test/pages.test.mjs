@@ -103,7 +103,7 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
   const results = new Element("div");
   const count = new Element("p");
   const status = new Element("p");
-  environment(t, { filters: form, results, trajectory: new Element("path"), "result-count": count, "load-status": status }, {
+  environment(t, { filters: form, results, "result-count": count, "load-status": status }, {
     FormData: class {
       constructor(form) { this.values = form.values; }
       get(key) { return this.values[key]; }
