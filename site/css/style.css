@@ -41,8 +41,7 @@ h4 { margin: 0 0 0.4rem; font-size: 1rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .cover { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1rem 1rem 2rem; border-bottom: 4px double var(--accent); }
-.cover h1 { font-size: clamp(2.6rem, 6vw, 3.75rem); letter-spacing: 0.1em; color: var(--accent); }
-.cover h1 small { display: block; font-size: 1rem; font-weight: 500; letter-spacing: 0.32em; margin-bottom: 0.4rem; }
+.cover h1 { font-size: clamp(2.8rem, 7vw, 4.2rem); font-weight: 400; letter-spacing: 0.04em; line-height: 1.2; color: var(--accent); }
 .cover p { margin: 0; letter-spacing: 0.04em; }
 .frontispiece { width: 40%; text-align: center; color: var(--accent); text-decoration: none; }
 .frontispiece svg { display: block; width: 100%; }

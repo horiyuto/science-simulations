@@ -172,7 +172,7 @@ test("テーマ一覧は分野ごとに描画し、図ありのテーマ・本�
 
 test("ライフゲームは操作可能な格子と文字・数値の状態表示を持つ（DOM代替）", { timeout: 5000 }, async (t) => {
   const { main, doc } = await renderLesson(t, "adv-game-of-life");
-  assert.equal(doc.title, "ライフゲーム（セル・オートマトン） | 動かして振り返る 関心ノート");
+  assert.equal(doc.title, "ライフゲーム（セル・オートマトン） | yuto lab");
   assert.match(main.textContent, /B3\/S23/);
   const [rule] = nodes(main, node => node.attributes.display === "block");
   assert.deepEqual(nodes(rule, node => node.tag === "msub").map(node => node.textContent), ["st+1", "st"]);
@@ -254,7 +254,7 @@ test("削除した8教材と大学の項目の旧URLは見つからない表示�
   for (const id of ["es-math-fractions", "es-sci-energy", "es-sci-earth", "hs-phys-electric-field", "ms-chem-atoms-reactions", "ms-bio-heredity-ecosystem", "ms-tech-information", "ms-math-functions", "u-math-calculus", "u-phys-electromagnetism"]) {
     await t.test(id, async (t) => {
       const { main, doc } = await renderLesson(t, id);
-      assert.match(doc.title, /^見つかりません \| 動かして振り返る 関心ノート$/);
+      assert.match(doc.title, /^見つかりません \| yuto lab$/);
       assert.match(main.textContent, /テーマはありません/);
       assert.deepEqual(nodes(main, (node) => node.tag === "a").map((node) => node.attributes.href), ["./"]);
     });
@@ -266,7 +266,7 @@ test("図が準備中のテーマへの直リンクは、ノートを開いた�
     await t.test(id, async (t) => {
       const { main, doc } = await renderLesson(t, id);
       const unit = catalogue.units.find((u) => u.id === id);
-      assert.equal(doc.title, `${unit.name} | 動かして振り返る 関心ノート`);
+      assert.equal(doc.title, `${unit.name} | yuto lab`);
       assert.match(main.textContent, /このテーマの図・シミュレーションは準備中です。仮のシミュレーションは表示しません。/);
       assert.equal(nodes(main, (node) => node.className === "lesson-body").length, 0);
       const about = nodes(main, (node) => node.tag === "details");

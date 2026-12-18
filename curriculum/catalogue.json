@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "title": "動かして振り返る 関心ノート テーマ一覧",
+  "title": "yuto lab テーマ一覧",
   "description": "所有者が関心を持ったことを調べてまとめ、図やシミュレーションで見て振り返るためのテーマ一覧。理系に限らず、技術・産業の話題も扱う。全分野の網羅ではない。2026年12月18日に、学校・大学の学習内容に沿った構成（段階の区分と大学の科目例25件）をやめた。",
   "updated_on_jst": "2026-12-18",
   "editorial_notice": "name・field・subject・area・purpose・simulation_idea・related は、このノートが独自にまとめたテーマと案であり、公式の単元名や講義の分類ではない。summary には所有者が確認した要点だけを書き、未記入なら空にする。recorded_on はこのノートに登録した日。",

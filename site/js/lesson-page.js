@@ -3,7 +3,7 @@ import { lessonRegistry, lessonRoute } from "./lessons/registry.js";
 import { badges, el, unitDetails } from "./ui.js";
 
 const main = document.getElementById("lesson-main");
-const SITE_NAME = "動かして振り返る 関心ノート";
+const SITE_NAME = "yuto lab";
 
 function linkFor(unit) {
   return unit.lesson.status === "implemented" && lessonRegistry[unit.id] ? lessonRoute(unit.id) : null;
