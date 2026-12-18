@@ -1,11 +1,12 @@
 import { createGrid, defaults, limits, step, validateParameters } from "../models/reaction-diffusion.js";
 import { el } from "../ui.js";
+import { equation, frac, math, pow, prose, sub } from "../math.js";
 
 const size = 64;
 export const notes = { limits: [
   "u、v は無次元の濃度、長さと時間もモデル内の数値単位です。平面内の反応と拡散だけを扱い、流れ・温度・厚みは考えません。実物質の反応や実験条件を予測するものではありません。",
   "64 × 64 の正方格子で間隔は 1。左右・上下の端をそれぞれつなぐ周期境界です。端から出た模様は反対側に続きます。",
-  "陽的な更新では拡散の安定条件 4 × max(Du, Dv) × Δt ≤ 1 を課します。反応項まで含む精度の保証ではありません。負または非有限の結果は補正せず停止します。",
+  "陽的な更新では、拡散係数の大きい方と時間刻みの積を 0.25 以下に制限します。反応項まで含む精度の保証ではありません。負または非有限の結果は補正せず停止します。",
   `1フレーム最大 ${limits.perFrame} ステップ、合計 ${limits.iterations} ステップまで。表示の速さは物理時間ではありません。模様ができることだけでは、線形のチューリング不安定性の証明にはなりません。`,
 ] };
 
@@ -20,7 +21,7 @@ function describe(values) {
 }
 
 export function mount(container) {
-  const panel = (title, ...children) => el("section", { className: "panel" }, [el("h3", { text: title }), ...children]);
+  const panel = (title, ...children) => el("section", { className: "panel" }, [el("h2", { text: title }), ...children]);
   const p = text => el("p", { text });
   const fields = {};
   function number(key, label, value, min, max, increment = "any") {
@@ -29,8 +30,8 @@ export function mount(container) {
     return el("div", { className: "filter" }, [el("label", { for: input.id, text: label }), input]);
   }
   const controls = el("div", { className: "rd-fields" }, [
-    number("du", "u の拡散係数 Du", defaults.du, 0, 0.3),
-    number("dv", "v の拡散係数 Dv", defaults.dv, 0, 0.3),
+    number("du", "u の拡散係数 Dᵤ", defaults.du, 0, 0.3),
+    number("dv", "v の拡散係数 Dᵥ", defaults.dv, 0, 0.3),
     number("feed", "供給率 F", defaults.feed, 0, 0.1),
     number("kill", "追加除去率 k", defaults.kill, 0, 0.1),
     number("dt", "時間刻み Δt", defaults.dt, 0.01, 1),
@@ -48,18 +49,19 @@ export function mount(container) {
   const clock = el("p"), uStats = el("p"), vStats = el("p");
   container.append(
     panel("1. 反応と拡散を読み解く",
-      p("∂u/∂t = Du ∇²u − uv² + F(1 − u)"),
-      p("∂v/∂t = Dv ∇²v + uv² − (F + k)v"),
-      p("局所の反応 uv² で u が減り、同じだけ v が増えます。供給項 F(1 − u) は u を 1 に近づけ、(F + k)v は v を取り除きます。Du、Dv は各成分の広がりやすさです。"),
-      p("各点の ∇² は上下左右の値の和から中心値の4倍を引いて近似します。各成分の次の値は「現在値 + Δt × 式の右辺」。格子全体を同じ時刻の値から更新します。")),
+      equation(frac("∂u", "∂t"), " = ", sub("D", "u"), pow("∇", "2"), "u − u", pow("v", "2"), " + F(1 − u)"),
+      equation(frac("∂v", "∂t"), " = ", sub("D", "v"), pow("∇", "2"), "v + u", pow("v", "2"), " − (F + k)v"),
+      prose("局所の反応 ", math("u", pow("v", "2")), " で u が減り、同じだけ v が増えます。供給項 ", math("F(1 − u)"), " は u を 1 に近づけ、", math("(F + k)v"), " は v を取り除きます。", math(sub("D", "u")), "、", math(sub("D", "v")), " は各成分の広がりやすさです。"),
+      prose("各点の ", math(pow("∇", "2")), " は上下左右の値の和から中心値の4倍を引いて近似します。各成分の次の値は「現在値 + Δt × 式の右辺」。格子全体を同じ時刻の値から更新します。")),
     panel("2. 条件を決める",
-      p("背景は u = 1、v = 0。seed で決まる6か所の小領域に u = 0.5、v = 0.25～0.30 の乱れを置きます。値を変えたら「初期化」で適用します。同じ条件と seed なら何度でも再現できます。"),
+      prose("背景は ", math("u = 1"), "、", math("v = 0"), "。seed で決まる6か所の小領域に ", math("u = 0.5"), "、", math("0.25 ≤ v ≤ 0.30"), " の乱れを置きます。値を変えたら「初期化」で適用します。同じ条件と seed なら何度でも再現できます。"),
+      prose("拡散の安定条件は ", math("4 × max(", sub("D", "u"), ", ", sub("D", "v"), ") × Δt ≤ 1"), " です。"),
       controls, el("label", { className: "rd-still" }, [still, document.createTextNode(" 動きを減らす（1ステップずつ操作）")]),
       el("div", { className: "rd-actions" }, [reset, single, play, pause]), status, error),
     panel("3. 模様の広がりを比べる",
       p("再生して、明るい部分の縁がどこへ広がるか観察してください。seed を固定して k だけを変えると、同じステップで明るい領域の形や v の平均はどう変わるでしょうか。"),
       ctx ? canvas : p("Canvas を使用できないため、以下の格子値で変化を確認してください。"),
-      p("暗いほど v が少なく、明るいほど多い分布です。明るさの尺度 v/(v + 0.2) は全時刻で共通です。"),
+      prose("暗いほど v が少なく、明るいほど多い分布です。明るさの尺度 ", math(frac("v", "v + 0.2")), " は全時刻で共通です。"),
       clock, uStats, vStats),
   );
   let grid, params, frame = null, ready = false;

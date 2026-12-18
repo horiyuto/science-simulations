@@ -1,4 +1,5 @@
 import { el } from "../ui.js";
+import { equation, frac, math, prose, sub, sum } from "../math.js";
 import { createIsing, MAX_SEED, MAX_SIZE, MAX_TEMPERATURE } from "./ising-model.js";
 
 const MAX_STEPS = 1000;
@@ -16,12 +17,7 @@ export function mount(container) {
       <h2>1. 温度を変える前に予想しよう</h2>
       <p>すべてのスピンを ＋1 にそろえ、T = 1 と T = 4 を同じseedで比べてみましょう。
       どちらで模様が崩れやすく、磁化の絶対値 |M| が小さくなるでしょうか？ 次は初期状態をランダムにして確かめましょう。</p>
-      <p>正方格子の各点にスピン sᵢ ∈ {−1, +1} を置きます。上下左右の最近接点だけが相互作用し、左右の端と上下の端はそれぞれつながっています（周期境界条件）。</p>
-      <p>エネルギーは H = −J Σ⟨ij⟩ sᵢsⱼ。各点から右・下への結合だけを足し、各結合を一度だけ数えます。
-      J は正の結合定数なので同じ向きが有利です。磁化 M = Σᵢ sᵢ は向きの偏りで、全点がそろうと |M| は格子点の数と一致します。</p>
-      <p>無作為に選んだ1点を反転したときのエネルギー差を ΔE とすると、温度 T &gt; 0 での受理確率は
-      min(1, exp(−ΔE/(k<sub>B</sub>T)))（Metropolis 法）です。k<sub>B</sub> はボルツマン定数。ここでは J = k<sub>B</sub> = 1 とする単位系を使います。
-      T = 0 では ΔE ≤ 0 の反転だけを受理します。</p>
+      <div class="ising-equations"></div>
     </section>
     <section class="panel">
       <h2>2. 実験条件を決める</h2>
@@ -52,6 +48,14 @@ export function mount(container) {
     </section>`;
 
   const get = (selector) => container.querySelector(selector);
+  get(".ising-equations").append(
+    prose("正方格子の各点にスピン ", math(sub("s", "i"), " ∈ {−1, +1}"), " を置きます。上下左右の最近接点だけが相互作用し、左右の端と上下の端はそれぞれつながっています（周期境界条件）。"),
+    equation("H = −J", sum("⟨ij⟩"), sub("s", "i"), sub("s", "j"), ", M = ", sum("i"), sub("s", "i")),
+    prose("エネルギー ", math("H"), " は各点から右・下への結合だけを足し、各結合を一度だけ数えます。", math("J"), " は正の結合定数なので同じ向きが有利です。磁化 ", math("M"), " は向きの偏りで、全点がそろうと ", math("|M|"), " は格子点の数と一致します。"),
+    prose("無作為に選んだ1点を反転したときのエネルギー差を ", math("ΔE"), " とすると、温度 ", math("T > 0"), " での受理確率は次の通りです（Metropolis 法）。"),
+    equation("P = min(1, exp(", frac("−ΔE", [sub("k", "B"), "T"]), "))"),
+    prose(math(sub("k", "B")), " はボルツマン定数。ここでは ", math("J = ", sub("k", "B"), " = 1"), " とする単位系を使います。", math("T = 0"), " では ", math("ΔE ≤ 0"), " の反転だけを受理します。"),
+  );
   const play = get(".play"), pause = get(".pause"), step = get(".step");
   const history = get(".ising-history tbody");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");

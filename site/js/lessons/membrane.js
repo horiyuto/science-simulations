@@ -1,4 +1,5 @@
 import { el } from "../ui.js";
+import { equation, frac, math, pow, prose, root, sub } from "../math.js";
 import { MAX_MODE, MAX_DT, advancePhase, frequency, interiorNodes } from "./membrane-model.js";
 import { makeSurface } from "./membrane-surface.js";
 
@@ -21,11 +22,17 @@ export function mount(container) {
   const summary = el("p", { id: "membrane-summary" }), clock = el("p");
   const motionHint = el("p"), error = el("p", { className: "field-error", role: "alert" });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const second = variable => frac([pow("∂", "2"), "u"], ["∂", pow(variable, "2")]);
 
   container.append(
     text("h2", "1. 固定した膜の波動方程式"),
-    text("p", "一辺 L = 1 m、波速 c = 1 m/s の一様・等方な膜を考えます。変位 u は ∂²u/∂t² = c²(∂²u/∂x² + ∂²u/∂y²) を満たし、四辺では常に u = 0 です。"),
-    text("p", "固有関数 φₘₙ = sin(mπx/L) sin(nπy/L)、振動周波数 fₘₙ = (c/2L)√(m²+n²)。静かに離した膜の変位は u/A = φₘₙ cos(2πfₘₙt) です。"),
+    prose("一辺 ", math("L = 1"), " m、波速 ", math("c = 1"), " m/s の一様・等方な膜を考えます。変位 ", math("u"), " は次の波動方程式を満たし、四辺では常に ", math("u = 0"), " です。"),
+    equation(second("t"), " = ", pow("c", "2"), "(", second("x"), " + ", second("y"), ")"),
+    prose("モード番号 ", math("m, n"), " を選ぶと、固有関数と振動周波数が決まります。"),
+    equation(sub("φ", "mn"), " = sin(", frac("mπx", "L"), ") sin(", frac("nπy", "L"), ")"),
+    equation(sub("f", "mn"), " = ", frac("c", "2L"), root(pow("m", "2"), " + ", pow("n", "2"))),
+    prose("振幅 ", math("A"), " から静かに離すと、変位は次のように変わります。"),
+    equation(frac("u", "A"), " = ", sub("φ", "mn"), " cos(2π", sub("f", "mn"), "t)"),
     text("h2", "2. モードを選んで振動を観察"),
     el("div", { className: "filters" }, [
       el("label", { className: "filter" }, ["x 方向の番号 m", mInput]),
@@ -66,9 +73,12 @@ export function mount(container) {
       play.disabled = reduced.matches;
       const describe = (axis, k) => {
         const nodes = interiorNodes(k);
-        return nodes.length ? `${axis}/L = ${nodes.map((_, i) => `${i + 1}/${k}`).join(", ")}（${nodes.length} 本）` : `${axis} 方向の内部節線なし`;
+        if (!nodes.length) return [`${axis} 方向の内部節線なし`];
+        const positions = nodes.map((_, i) => [i ? ", " : "", frac(String(i + 1), String(k))]);
+        return [math(frac(axis, "L"), " = ", positions), `（${nodes.length} 本）`];
       };
-      summary.textContent = `モード (${m}, ${n}) ／ 周波数 ${frequency(m, n).toFixed(3)} Hz。内部節線：${describe("x", m)}、${describe("y", n)}。四辺と内部節線の変位は常に 0 です。`;
+      summary.replaceChildren(`モード (${m}, ${n}) ／ 周波数 ${frequency(m, n).toFixed(3)} Hz。内部節線：`,
+        ...describe("x", m), "、", ...describe("y", n), "。四辺と内部節線の変位は常に 0 です。");
       error.textContent = "";
       draw();
     } catch (e) {
