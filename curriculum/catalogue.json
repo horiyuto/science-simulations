@@ -1098,6 +1098,28 @@
       }
     },
     {
+      "id": "adv-analytic-continuation",
+      "name": "解析接続（べき級数をつないで関数を延ばす）",
+      "name_kind": "editorial_theme",
+      "official_unit_name": null,
+      "stage": "advanced",
+      "field": "math",
+      "subject": "数学（複素解析）",
+      "area": "べき級数・収束円・解析接続・リーマン面",
+      "grade_note": null,
+      "purpose": "べき級数は収束円の中でしか値を表せないことを確かめ、円の中の別の点を中心に級数を作り直してつなぐ（解析接続）と、関数を元の円の外へ延ばせることを図で理解する。log z や √z では、特異点のまわりを一周すると値が変わること（多価関数）と、値を積み重ねた曲面（リーマン面）を見る。",
+      "prerequisites": [
+        "u-math-complex"
+      ],
+      "simulation_idea": "関数の値を色相（偏角）と明暗（大きさ）で塗り、収束円を重ねて描く。図で選んだ点を新しい中心にして円をつなぎ、重なりで値が一致するか、一周して戻ったときに値が変わるかを数値で比べる。部分和の項数を変えて円の内外での収束と発散を見る。log z と √z では、つないだ円を値の高さで持ち上げた立体図を回して見る。",
+      "sources": [],
+      "source_status": "no_source",
+      "lesson": {
+        "status": "implemented",
+        "route": "lesson.html?id=adv-analytic-continuation"
+      }
+    },
+    {
       "id": "adv-rocket-orbits",
       "name": "ロケットの打ち上げと軌道投入（構想）",
       "name_kind": "editorial_theme",

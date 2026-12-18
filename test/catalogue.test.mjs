@@ -71,7 +71,7 @@ test("実装済みの教材は登録・ルート・ファイルが一致する",
 });
 
 test("実装済みの教材だけが登録され、削除した8教材は検索でも登録でも見つからない", () => {
-  const expected = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model"];
+  const expected = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model", "adv-analytic-continuation"];
   assert.deepEqual([...registryIds].sort(), [...expected].sort());
   for (const id of expected) assert.deepEqual(findUnit(catalogue, id).lesson, { status: "implemented", route: lessonRoute(id) });
   assert.ok(catalogue.units.filter((u) => !registryIds.includes(u.id)).every((u) => u.lesson.status === "planned" && u.lesson.route === undefined));
@@ -158,7 +158,7 @@ test("絞り込み：大学・発展テーマ・準備中・キーワードと�
   const universityMath = filterUnits(units, { stage: "university", field: "math" });
   assert.ok(universityMath.length > 0);
   assert.ok(universityMath.every((u) => u.stage === "university" && u.field === "math"));
-  const implemented = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model"];
+  const implemented = ["adv-mandelbrot-julia", "adv-game-of-life", "adv-lorenz-attractor", "adv-double-pendulum", "adv-n-body-gravity", "adv-rigid-body-rotation", "adv-hydrogen-orbitals", "adv-membrane-vibration", "adv-reaction-diffusion", "adv-ising-model", "adv-analytic-continuation"];
   assert.deepEqual(filterUnits(units, { status: "implemented" }).map((u) => u.id), implemented);
   assert.deepEqual(filterUnits(units, { status: "planned" }), units.filter((u) => !implemented.includes(u.id)));
   assert.deepEqual(filterUnits(units, { stage: "advanced", field: "information" }).map((u) => u.id), ["adv-game-of-life"]);
