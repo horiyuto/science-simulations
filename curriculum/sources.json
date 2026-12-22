@@ -2,7 +2,7 @@
   "schema_version": 2,
   "purpose": "Reference registry for the interest notes (yuto lab). The MEXT (school) and MIT (university) records are historical research evidence from the former curriculum-based catalogue and are not linked to current topics.",
   "recorded_on_jst": "2026-10-28",
-  "updated_on_jst": "2026-12-18",
+  "updated_on_jst": "2026-12-22",
   "reading_policy": "Record what was actually read and by whom, and read only as far as each reading_scope states. The coordinator verified the listed HTML reading scopes; the linked school PDFs in the original index have not been read. The separate MEXT science commentary (mext-hs-science-biology) was checked for high-school biology headings only. bibliographic_only means that only title, author and edition were recorded; the content has not been checked against the text.",
   "sources": [
     {
@@ -52,6 +52,57 @@
       "reviewed_on_jst": "2026-12-18",
       "reading_scope": "15.5のリボソーム、翻訳開始の末尾、伸長と終結、折りたたみの冒頭。大腸菌を例にした説明のうち共通する基本過程を参照。速度や個々の座標の根拠ではない。",
       "reviewed_items": [{ "locator": "15.5 Ribosomes and Protein Synthesis" }]
+    },
+    {
+      "id": "pdb-5c4x",
+      "publisher": "wwPDB / RCSB PDB",
+      "title": "5C4X: Crystal structure of a transcribing RNA Polymerase II complex reveals a complete transcription bubble",
+      "url": "https://www.rcsb.org/structure/5C4X",
+      "edition": "1.1 (2023-09-27)",
+      "source_type": "scientific_reference",
+      "review_status": "sections_reviewed",
+      "reviewed_by": "Copilot",
+      "reviewed_on_jst": "2026-12-22",
+      "reading_scope": "動画「転写」静止画用。C. O. Barnes ほか、PDB 5C4X。登録データと座標ファイルで出芽酵母由来の酵素、合成核酸、X線結晶構造の分解能、原子数、鎖と残基を確認。原著論文の本文、実験データへの当てはまり、補った形の妥当性は未検証。",
+      "reviewed_items": [
+        { "locator": "https://data.rcsb.org/rest/v1/core/entry/5C4X : struct, rcsb_entry_info, rcsb_accession_info, rcsb_primary_citation" },
+        { "locator": "https://files.rcsb.org/download/5C4X.pdb.gz : COMPND, SOURCE, JRNL, REMARK 2/465, SEQRES, ATOM, HETATM" },
+        { "locator": "https://www.rcsb.org/pages/usage-policy : PDB archive data files (CC0 1.0)" }
+      ]
+    },
+    {
+      "id": "pdb-1kx5",
+      "publisher": "wwPDB / RCSB PDB",
+      "title": "1KX5: X-Ray Structure of the Nucleosome Core Particle, NCP147, at 1.9 A Resolution",
+      "url": "https://www.rcsb.org/structure/1KX5",
+      "edition": "1.3 (2023-08-16)",
+      "source_type": "scientific_reference",
+      "review_status": "sections_reviewed",
+      "reviewed_by": "Copilot",
+      "reviewed_on_jst": "2026-12-22",
+      "reading_scope": "動画の静止画用。C. A. Davey ほか。登録情報と座標ファイルから、アフリカツメガエルのヒストン8分子、ヒト由来配列のDNA 147塩基対、X線回折の分解能1.94 Åと占有率ゼロの原子を確認。台本に合わせたDNAの配列・配置、巻きつきの変化は登録構造ではない。原著本文は未確認。",
+      "reviewed_items": [
+        { "locator": "https://data.rcsb.org/rest/v1/core/entry/1KX5 : struct, rcsb_entry_info, rcsb_accession_info, rcsb_primary_citation" },
+        { "locator": "https://files.rcsb.org/download/1KX5.cif.gz : _entity, _entity_src_gen, _entity_poly, _exptl, _refine, _atom_site" },
+        { "locator": "https://www.rcsb.org/pages/usage-policy : PDB archive data files (CC0 1.0)" }
+      ]
+    },
+    {
+      "id": "pdb-3jag",
+      "publisher": "wwPDB / RCSB PDB",
+      "title": "3JAG: Structure of a mammalian ribosomal termination complex with ABCE1, eRF1(AAQ), and the UAA stop codon",
+      "url": "https://www.rcsb.org/structure/3JAG",
+      "edition": "1.4 (2026-08-12)",
+      "source_type": "scientific_reference",
+      "review_status": "sections_reviewed",
+      "reviewed_by": "Copilot",
+      "reviewed_on_jst": "2026-12-22",
+      "reading_scope": "動画の静止画用。A. Brown ほか。登録情報と座標ファイルでウサギ由来のリボソーム・tRNA・mRNA、ヒト由来の改変終結因子eRF1(AAQ)、単粒子クライオ電子顕微鏡法、分解能3.65 Å、分子別の原子座標を確認。開始・伸長場面はこの終結複合体をもとにした模式図。改変後の構造や原著本文は未確認。",
+      "reviewed_items": [
+        { "locator": "https://data.rcsb.org/rest/v1/core/entry/3JAG : struct, rcsb_entry_info, rcsb_accession_info, rcsb_primary_citation" },
+        { "locator": "https://files.rcsb.org/download/3JAG.cif.gz : _entity, _entity_src_nat, _entity_src_gen, _entity_poly, _exptl, _em_specimen, _em_experiment, _em_3d_reconstruction, _atom_site" },
+        { "locator": "https://www.rcsb.org/pages/usage-policy : PDB archive data files (CC0 1.0)" }
+      ]
     },
     {
       "id": "pdb101-nucleosome",

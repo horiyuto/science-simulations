@@ -12,3 +12,10 @@ Thumbs.db
 
 # build-site-data.mjs が curriculum/ から生成する
 site/data/
+
+# 動画・静止画と書き出し中の一時ファイルは作業フォルダーだけに保存する
+/video/protein-synthesis/**/*.mp4
+/video/protein-synthesis/**/*.png
+/video/protein-synthesis/**/*.tmp
+/video/protein-synthesis/*.ffconcat
+/video/protein-synthesis/__pycache__/
